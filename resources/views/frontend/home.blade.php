@@ -2,18 +2,395 @@
 
 @section('content')
     <header class="hero">
-        <video autoplay loop muted playsinline class="hero-video">
-            <!-- Ganti URL src di bawah ini dengan video profil lembaga Anda (misal: /videos/profil.mp4) -->
-            <source src="{{ asset('video/lp_fiks.mp4') }}" type="video/mp4">
-            {{ __('Browser Anda tidak mendukung tag video.') }}
-        </video>
+        <img src="{{ asset('images/Homepage.jpg') }}" alt="Homepage Kiseki" class="hero-image" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; z-index: 0;">
         <div class="hero-overlay"></div>
         <div class="hero-content" data-aos="zoom-in" data-aos-duration="1200">
             <h1 style="text-shadow: 0 2px 10px rgba(0,0,0,0.5);">{{ __('Meraih Masa Depan di Jepang') }}</h1>
-            <p style="text-shadow: 0 1px 5px rgba(0,0,0,0.5);">{{ __('Lembaga Pelatihan Kerja Kiseki membekali Anda dengan kemampuan bahasa Jepang dan keterampilan teknis untuk sukses berkarir di Jepang. Bergabunglah bersama kami dan wujudkan impian Anda.') }}</p>
+            <p style="text-shadow: 0 1px 5px rgba(0,0,0,0.5);">{{ __('Menjadi lembaga pendidikan dan pelatihan yang membentuk sumber daya manusia Indonesia yang kompeten, berkarakter, mandiri, berbudaya, religius dan mampu hidup serta berkembang di lingkungan kerja global, khususnya Jepang.') }}</p>
             <a href="{{ route('programs') }}" class="btn">{{ __('Lihat Program Kami') }}</a>
         </div>
     </header>
+
+    <section style="background-color: var(--light-bg); padding: 5rem 5%;">
+        <div class="grid" style="align-items: center; gap: 3rem;">
+            <!-- Left: Video -->
+            <div data-aos="fade-right">
+                <div style="border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); position: relative;">
+                    <video controls autoplay muted loop playsinline style="width: 100%; display: block;">
+                        <source src="{{ asset('video/lp_fiks.mp4') }}" type="video/mp4">
+                        {{ __('Browser Anda tidak mendukung tag video.') }}
+                    </video>
+                </div>
+            </div>
+            
+            <!-- Right: Explanation -->
+            <div data-aos="fade-left">
+                <h2 style="color: var(--dark-bg); font-size: clamp(1.65rem, 3.5vw, 2.2rem); margin-bottom: 1rem; font-weight: 700; line-height: 1.3;">
+                    {{ __('Mengenal LPK Kiseki Indonesia') }}
+                </h2>
+                <div style="width: 60px; height: 3px; background-color: var(--primary-color); margin-bottom: 1.5rem;"></div>
+                <p style="color: var(--text-muted); font-size: 1rem; line-height: 1.8; margin-bottom: 1.25rem;">
+                    {{ __('LPK Kiseki Indonesia adalah lembaga pelatihan kerja yang berdedikasi tinggi dalam mempersiapkan tenaga kerja terampil Indonesia untuk meraih karir gemilang di Jepang. Kami tidak hanya mengajarkan bahasa Jepang secara komprehensif, tetapi juga menanamkan kedisiplinan, etos kerja, serta budaya Jepang.') }}
+                </p>
+                <p style="color: var(--text-muted); font-size: 1rem; line-height: 1.8; margin-bottom: 2rem;">
+                    {{ __('Melalui program unggulan yang kami miliki, kami siap mewujudkan impian Anda untuk belajar, magang, maupun bekerja profesional di berbagai sektor industri Jepang.') }}
+                </p>
+                <a href="{{ route('about') }}" class="btn">{{ __('Tentang Kami') }}</a>
+            </div>
+        </div>
+    </section>
+
+    <section style="background-color: var(--white); padding-bottom: 3rem;">
+        <style>
+            .home-programs-grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 2rem;
+                align-items: stretch;
+            }
+            .home-program-card {
+                display: flex;
+                flex-direction: column;
+                text-align: center;
+                border: 1px solid #f1f5f9;
+                border-radius: 24px;
+                padding: 2.4rem 1.85rem 2rem;
+                position: relative;
+                overflow: hidden;
+                box-shadow: 0 12px 35px rgba(15, 23, 42, 0.06);
+                transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+                background: #ffffff;
+            }
+            .home-program-card:hover {
+                transform: translateY(-8px);
+            }
+            .home-program-card.card-green:hover {
+                box-shadow: 0 22px 45px rgba(34, 197, 94, 0.14);
+                border-color: rgba(34, 197, 94, 0.3);
+            }
+            .home-program-card.card-blue:hover {
+                box-shadow: 0 22px 45px rgba(59, 130, 246, 0.14);
+                border-color: rgba(59, 130, 246, 0.3);
+            }
+            .home-program-card.card-amber:hover {
+                box-shadow: 0 22px 45px rgba(245, 158, 11, 0.14);
+                border-color: rgba(245, 158, 11, 0.3);
+            }
+            .home-program-badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                padding: 0.35rem 0.9rem;
+                border-radius: 999px;
+                font-size: 0.72rem;
+                font-weight: 700;
+                letter-spacing: 0.6px;
+                text-transform: uppercase;
+                margin: 0 auto 0.85rem;
+            }
+            .home-program-title {
+                font-family: 'Inter', sans-serif;
+                font-size: 1.18rem;
+                line-height: 1.45;
+                font-weight: 800;
+                margin-bottom: 1.35rem;
+                color: #0f172a;
+                min-height: 3.4rem;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .home-spec-box {
+                background: #f8fafc;
+                border: 1px solid #f1f5f9;
+                border-radius: 16px;
+                padding: 0.4rem 1.1rem;
+                text-align: left;
+                font-size: 0.92rem;
+                color: #475569;
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+            }
+            .home-spec-row {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 0.75rem;
+                padding: 0.72rem 0;
+                border-bottom: 1px dashed #e2e8f0;
+            }
+            .home-spec-row:last-child {
+                border-bottom: none;
+            }
+            .home-spec-label {
+                display: flex;
+                align-items: center;
+                gap: 9px;
+                color: #64748b;
+                font-weight: 500;
+                flex-shrink: 0;
+            }
+            .home-spec-icon {
+                width: 26px;
+                height: 26px;
+                border-radius: 8px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 0.8rem;
+                flex-shrink: 0;
+            }
+            .home-spec-value {
+                color: #0f172a;
+                font-weight: 700;
+                text-align: right;
+                line-height: 1.3;
+            }
+            @media (max-width: 1080px) {
+                .home-programs-grid {
+                    grid-template-columns: repeat(2, 1fr);
+                    gap: 1.5rem;
+                }
+            }
+            @media (max-width: 768px) {
+                .home-programs-grid {
+                    grid-template-columns: 1fr;
+                    gap: 1.5rem;
+                }
+                .home-program-card {
+                    padding: 2rem 1.35rem 1.65rem;
+                    border-radius: 20px;
+                }
+                .home-program-title {
+                    font-size: 1.12rem;
+                    min-height: auto;
+                    margin-bottom: 1.15rem;
+                }
+                .home-spec-box {
+                    padding: 0.35rem 0.95rem;
+                    font-size: 0.88rem;
+                }
+                .home-spec-row {
+                    padding: 0.65rem 0;
+                }
+            }
+        </style>
+
+        <h2 class="section-title" data-aos="fade-up">{{ __('Program Unggulan Kami') }}</h2>
+        <div class="home-programs-grid">
+            <!-- Card 1 -->
+            <div class="home-program-card card-green" data-aos="fade-up" data-aos-delay="100">
+                <div style="position: absolute; top: 0; left: 0; width: 100%; height: 6px; background: linear-gradient(90deg, #22c55e, #16a34a);"></div>
+                
+                <div style="background: linear-gradient(135deg, #22c55e, #15803d); width: 72px; height: 72px; border-radius: 20px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.15rem; box-shadow: 0 10px 25px rgba(34, 197, 94, 0.3); transform: rotate(-4deg);">
+                    <i class="fas fa-user-graduate" style="color: white; font-size: 1.85rem; transform: rotate(4deg);"></i>
+                </div>
+
+                <span class="home-program-badge" style="background: #dcfce7; color: #15803d;">
+                    <i class="fas fa-school"></i> {{ __('Studi di Jepang') }}
+                </span>
+                
+                <h3 class="home-program-title">{{ __('Sekolah Bahasa di Shizuoka dan Osaka (Mandiri/Beasiswa)') }}</h3>
+                
+                <div class="home-spec-box">
+                    <div class="home-spec-row">
+                        <span class="home-spec-label">
+                            <span class="home-spec-icon" style="background: #dcfce7; color: #16a34a;"><i class="fas fa-map-marker-alt"></i></span>
+                            {{ __('Lokasi Sekolah') }}
+                        </span>
+                        <strong class="home-spec-value">{{ __('Shizuoka & Osaka') }}</strong>
+                    </div>
+                    <div class="home-spec-row">
+                        <span class="home-spec-label">
+                            <span class="home-spec-icon" style="background: #dcfce7; color: #16a34a;"><i class="fas fa-clock"></i></span>
+                            {{ __('Durasi Studi') }}
+                        </span>
+                        <strong class="home-spec-value">{{ __('2 Tahun di Jepang') }}</strong>
+                    </div>
+                    <div class="home-spec-row">
+                        <span class="home-spec-label">
+                            <span class="home-spec-icon" style="background: #dcfce7; color: #16a34a;"><i class="fas fa-graduation-cap"></i></span>
+                            {{ __('Syarat Pendidikan') }}
+                        </span>
+                        <strong class="home-spec-value">{{ __('SMA/SMK Sederajat') }}</strong>
+                    </div>
+                    <div class="home-spec-row">
+                        <span class="home-spec-label">
+                            <span class="home-spec-icon" style="background: #dcfce7; color: #16a34a;"><i class="fas fa-user-check"></i></span>
+                            {{ __('Usia Minimal') }}
+                        </span>
+                        <strong class="home-spec-value">{{ __('Min. 18 Tahun') }}</strong>
+                    </div>
+                    <div class="home-spec-row">
+                        <span class="home-spec-label">
+                            <span class="home-spec-icon" style="background: #dcfce7; color: #16a34a;"><i class="fas fa-certificate"></i></span>
+                            {{ __('Level Bahasa') }}
+                        </span>
+                        <strong class="home-spec-value">{{ __('N4 - N1') }}</strong>
+                    </div>
+                    <div class="home-spec-row">
+                        <span class="home-spec-label">
+                            <span class="home-spec-icon" style="background: #dcfce7; color: #16a34a;"><i class="fas fa-chalkboard-teacher"></i></span>
+                            {{ __('Pengajar') }}
+                        </span>
+                        <strong class="home-spec-value">{{ __('Guru Native Jepang') }}</strong>
+                    </div>
+                    <div class="home-spec-row">
+                        <span class="home-spec-label">
+                            <span class="home-spec-icon" style="background: #dcfce7; color: #16a34a;"><i class="fas fa-award"></i></span>
+                            {{ __('Jalur Program') }}
+                        </span>
+                        <strong class="home-spec-value">{{ __('Mandiri / Beasiswa') }}</strong>
+                    </div>
+                </div>
+                
+                <a href="{{ route('register') }}" class="btn premium-btn" style="background: linear-gradient(135deg, #22c55e, #16a34a); border: none; width: 100%; padding: 0.95rem; margin-top: 1.35rem; border-radius: 12px; font-weight: 700; letter-spacing: 0.5px; box-shadow: 0 4px 15px rgba(34, 197, 94, 0.35); text-transform: uppercase; color: white;">{{ __('Pendaftaran') }}</a>
+            </div>
+    
+            <!-- Card 2 -->
+            <div class="home-program-card card-blue" data-aos="fade-up" data-aos-delay="200">
+                <div style="position: absolute; top: 0; left: 0; width: 100%; height: 6px; background: linear-gradient(90deg, #3b82f6, #2563eb);"></div>
+
+                <div style="background: linear-gradient(135deg, #3b82f6, #1d4ed8); width: 72px; height: 72px; border-radius: 20px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.15rem; box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3); transform: rotate(4deg);">
+                    <i class="fas fa-briefcase" style="color: white; font-size: 1.85rem; transform: rotate(-4deg);"></i>
+                </div>
+
+                <span class="home-program-badge" style="background: #dbeafe; color: #1d4ed8;">
+                    <i class="fas fa-hands-helping"></i> {{ __('Pemagangan & SSW') }}
+                </span>
+                
+                <h3 class="home-program-title">{{ __('MAGANG (Ikuseishuro) dan Pekerja Berketerampilan Khusus (TG)') }}</h3>
+                
+                <div class="home-spec-box">
+                    <div class="home-spec-row">
+                        <span class="home-spec-label">
+                            <span class="home-spec-icon" style="background: #dbeafe; color: #2563eb;"><i class="fas fa-money-bill-wave"></i></span>
+                            {{ __('Gaji/Bulan') }}
+                        </span>
+                        <strong class="home-spec-value">{{ __('Rp 15-23 Juta') }}</strong>
+                    </div>
+                    <div class="home-spec-row">
+                        <span class="home-spec-label">
+                            <span class="home-spec-icon" style="background: #dbeafe; color: #2563eb;"><i class="fas fa-clock"></i></span>
+                            {{ __('Durasi Kerja') }}
+                        </span>
+                        <strong class="home-spec-value">{{ __('3-5 Tahun') }}</strong>
+                    </div>
+                    <div class="home-spec-row">
+                        <span class="home-spec-label">
+                            <span class="home-spec-icon" style="background: #dbeafe; color: #2563eb;"><i class="fas fa-graduation-cap"></i></span>
+                            {{ __('Syarat Pendidikan') }}
+                        </span>
+                        <strong class="home-spec-value">{{ __('Min. SMA/SMK') }}</strong>
+                    </div>
+                    <div class="home-spec-row">
+                        <span class="home-spec-label">
+                            <span class="home-spec-icon" style="background: #dbeafe; color: #2563eb;"><i class="fas fa-certificate"></i></span>
+                            {{ __('Sertifikat') }}
+                        </span>
+                        <strong class="home-spec-value">{{ __('SSW + N4') }}</strong>
+                    </div>
+                    <div class="home-spec-row">
+                        <span class="home-spec-label">
+                            <span class="home-spec-icon" style="background: #dbeafe; color: #2563eb;"><i class="fas fa-calendar-alt"></i></span>
+                            {{ __('Durasi Pelatihan') }}
+                        </span>
+                        <strong class="home-spec-value">{{ __('4-10 Bulan') }}</strong>
+                    </div>
+                    <div class="home-spec-row">
+                        <span class="home-spec-label">
+                            <span class="home-spec-icon" style="background: #dbeafe; color: #2563eb;"><i class="fas fa-user-alt"></i></span>
+                            {{ __('Usia Maksimal') }}
+                        </span>
+                        <strong class="home-spec-value">{{ __('30 Tahun') }}</strong>
+                    </div>
+                    <div class="home-spec-row">
+                        <span class="home-spec-label">
+                            <span class="home-spec-icon" style="background: #dbeafe; color: #2563eb;"><i class="fas fa-ruler-vertical"></i></span>
+                            {{ __('Tinggi Badan') }}
+                        </span>
+                        <strong class="home-spec-value">{{ __('P:150cm , L:160cm') }}</strong>
+                    </div>
+                </div>
+                
+                <a href="{{ route('register') }}" class="btn premium-btn" style="background: linear-gradient(135deg, #3b82f6, #2563eb); border: none; width: 100%; padding: 0.95rem; margin-top: 1.35rem; border-radius: 12px; font-weight: 700; letter-spacing: 0.5px; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.35); text-transform: uppercase; color: white;">{{ __('Pendaftaran') }}</a>
+            </div>
+    
+            <!-- Card 3 -->
+            <div class="home-program-card card-amber" data-aos="fade-up" data-aos-delay="300">
+                <div style="position: absolute; top: 0; left: 0; width: 100%; height: 6px; background: linear-gradient(90deg, #f59e0b, #d97706);"></div>
+
+                <div style="background: linear-gradient(135deg, #f59e0b, #b45309); width: 72px; height: 72px; border-radius: 20px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.15rem; box-shadow: 0 10px 25px rgba(245, 158, 11, 0.3); transform: rotate(-4deg);">
+                    <i class="fas fa-user-cog" style="color: white; font-size: 1.85rem; transform: rotate(4deg);"></i>
+                </div>
+
+                <span class="home-program-badge" style="background: #fef3c7; color: #b45309;">
+                    <i class="fas fa-microchip"></i> {{ __('Visa Engineer') }}
+                </span>
+                
+                <h3 class="home-program-title">{{ __('Engineering') }}</h3>
+                
+                <div class="home-spec-box">
+                    <div class="home-spec-row">
+                        <span class="home-spec-label">
+                            <span class="home-spec-icon" style="background: #fef3c7; color: #d97706;"><i class="fas fa-money-bill-wave"></i></span>
+                            {{ __('Gaji/Bulan') }}
+                        </span>
+                        <strong class="home-spec-value">{{ __('Rp 23-74 Juta') }}</strong>
+                    </div>
+                    <div class="home-spec-row">
+                        <span class="home-spec-label">
+                            <span class="home-spec-icon" style="background: #fef3c7; color: #d97706;"><i class="fas fa-clock"></i></span>
+                            {{ __('Durasi Kerja') }}
+                        </span>
+                        <strong class="home-spec-value">{{ __('Hingga 5 Tahun+') }}</strong>
+                    </div>
+                    <div class="home-spec-row">
+                        <span class="home-spec-label">
+                            <span class="home-spec-icon" style="background: #fef3c7; color: #d97706;"><i class="fas fa-graduation-cap"></i></span>
+                            {{ __('Syarat Pendidikan') }}
+                        </span>
+                        <strong class="home-spec-value">{{ __('Min. D4/S1 (Teknik)') }}</strong>
+                    </div>
+                    <div class="home-spec-row">
+                        <span class="home-spec-label">
+                            <span class="home-spec-icon" style="background: #fef3c7; color: #d97706;"><i class="fas fa-certificate"></i></span>
+                            {{ __('Sertifikat') }}
+                        </span>
+                        <strong class="home-spec-value">{{ __('JLPT N4-N2') }}</strong>
+                    </div>
+                    <div class="home-spec-row">
+                        <span class="home-spec-label">
+                            <span class="home-spec-icon" style="background: #fef3c7; color: #d97706;"><i class="fas fa-calendar-alt"></i></span>
+                            {{ __('Durasi Pelatihan') }}
+                        </span>
+                        <strong class="home-spec-value">{{ __('1-3 Bulan') }}</strong>
+                    </div>
+                    <div class="home-spec-row">
+                        <span class="home-spec-label">
+                            <span class="home-spec-icon" style="background: #fef3c7; color: #d97706;"><i class="fas fa-user-alt"></i></span>
+                            {{ __('Usia Maksimal') }}
+                        </span>
+                        <strong class="home-spec-value">{{ __('35 Tahun+') }}</strong>
+                    </div>
+                    <div class="home-spec-row">
+                        <span class="home-spec-label">
+                            <span class="home-spec-icon" style="background: #fef3c7; color: #d97706;"><i class="fas fa-ruler-vertical"></i></span>
+                            {{ __('Tinggi Badan') }}
+                        </span>
+                        <strong class="home-spec-value">{{ __('Fleksibel') }}</strong>
+                    </div>
+                </div>
+                
+                <a href="{{ route('register') }}" class="btn premium-btn" style="background: linear-gradient(135deg, #f59e0b, #d97706); border: none; width: 100%; padding: 0.95rem; margin-top: 1.35rem; border-radius: 12px; font-weight: 700; letter-spacing: 0.5px; box-shadow: 0 4px 15px rgba(245, 158, 11, 0.35); text-transform: uppercase; color: white;">{{ __('Pendaftaran') }}</a>
+            </div>
+        </div>
+    </section>
+
+
+
     <section>
         <h2 class="section-title" data-aos="fade-up">{{ __('Mengapa Memilih LPK KISEKI INDONESIA?') }}</h2>
         <div class="grid">
@@ -35,20 +412,274 @@
         </div>
     </section>
 
-    <section style="background-color: var(--white);">
+    <section style="background-color: var(--white); overflow: hidden; padding: 3.5rem 0 3rem;">
         <h2 class="section-title" data-aos="fade-up">{{ __('Mitra Kami') }}</h2>
-        <p style="text-align: center; color: var(--text-muted); max-width: 600px; margin: -2rem auto 3rem;" data-aos="fade-up" data-aos-delay="100">
+        <p style="text-align: center; color: var(--text-muted); max-width: 600px; margin: -1.5rem auto 2rem; padding: 0 1rem;" data-aos="fade-up" data-aos-delay="100">
             {{ __('Kami bekerja sama dengan berbagai institusi dan perusahaan terkemuka di Jepang dan Indonesia untuk memastikan masa depan karir yang cerah bagi siswa kami.') }}
         </p>
-        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 3rem; align-items: center;" data-aos="fade-up" data-aos-delay="200">
-            <div style="font-size: 1.5rem; font-weight: bold; color: #cbd5e1;">{{ __('Mitra Perusahaan A') }}</div>
-            <div style="font-size: 1.5rem; font-weight: bold; color: #cbd5e1;">{{ __('Mitra Perusahaan B') }}</div>
-            <div style="font-size: 1.5rem; font-weight: bold; color: #cbd5e1;">{{ __('Institusi C') }}</div>
-            <div style="font-size: 1.5rem; font-weight: bold; color: #cbd5e1;">{{ __('Lembaga D') }}</div>
+
+        <style>
+            .partners-marquee-wrapper {
+                width: 100%;
+                overflow: hidden;
+                position: relative;
+                padding: 1rem 0 1.5rem;
+                mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+                -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+            }
+            .partners-marquee-track {
+                display: flex;
+                width: max-content;
+                animation: partnersMarqueeScroll 32s linear infinite;
+            }
+            .partners-marquee-wrapper:hover .partners-marquee-track {
+                animation-play-state: paused;
+            }
+            .partners-marquee-group {
+                display: flex;
+                align-items: center;
+                gap: 2.2rem;
+                padding-right: 2.2rem;
+                flex-shrink: 0;
+            }
+            .partner-card-link {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                background: #ffffff;
+                padding: 1.3rem 1.6rem;
+                border-radius: 16px;
+                border: 1px solid #e2e8f0;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+                text-decoration: none;
+                transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+                width: 260px;
+                height: 160px;
+                flex-shrink: 0;
+                box-sizing: border-box;
+                cursor: pointer;
+            }
+            .partner-card-link:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+                border-color: #3b82f6;
+            }
+            .partner-logo-box {
+                height: 84px;
+                width: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin-bottom: 0.6rem;
+            }
+            .partner-logo-box img {
+                transition: transform 0.3s ease;
+                object-fit: contain;
+            }
+            .partner-logo-box img.logo-dreamguide {
+                height: 82px;
+                width: auto;
+                max-width: 95%;
+            }
+            .partner-logo-box img.logo-alpa {
+                height: 72px;
+                width: auto;
+                max-width: 95%;
+            }
+            .partner-logo-box img.logo-wide {
+                max-height: 70px;
+                width: auto;
+                max-width: 96%;
+            }
+            .partner-logo-box img.logo-emblem {
+                height: 76px;
+                width: auto;
+                max-width: 95%;
+            }
+            .partner-card-link:hover .partner-logo-box img {
+                transform: scale(1.06);
+            }
+            .partner-website-badge {
+                font-size: 0.8rem;
+                color: #64748b;
+                font-weight: 600;
+                display: flex;
+                align-items: center;
+                gap: 0.45rem;
+                transition: color 0.2s ease;
+                text-align: center;
+            }
+            .partner-card-link:hover .partner-website-badge {
+                color: #2563eb;
+            }
+            @keyframes partnersMarqueeScroll {
+                0% {
+                    transform: translateX(0);
+                }
+                100% {
+                    transform: translateX(-50%);
+                }
+            }
+            @media (max-width: 768px) {
+                .partner-card-link {
+                    width: 220px;
+                    height: 145px;
+                    padding: 1.1rem 1.2rem;
+                }
+                .partner-logo-box {
+                    height: 70px;
+                }
+                .partner-logo-box img.logo-dreamguide {
+                    height: 70px;
+                }
+                .partner-logo-box img.logo-alpa {
+                    height: 62px;
+                }
+                .partner-logo-box img.logo-wide {
+                    max-height: 58px;
+                }
+                .partner-logo-box img.logo-emblem {
+                    height: 64px;
+                }
+                .partners-marquee-group {
+                    gap: 1.5rem;
+                    padding-right: 1.5rem;
+                }
+            }
+        </style>
+
+        <div class="partners-marquee-wrapper" data-aos="fade-up" data-aos-delay="200">
+            <div class="partners-marquee-track">
+                <!-- Group 1 -->
+                <div class="partners-marquee-group">
+                    {{--
+                    <a href="https://miraiglobalpartners.id" target="_blank" rel="noopener noreferrer" class="partner-card-link" title="Mirai Global Partners (DreamGuide)">
+                        <div class="partner-logo-box">
+                            <img src="{{ asset('images/partnership/dreamguide.png') }}" alt="DreamGuide - Mirai Global Partners" class="logo-dreamguide">
+                        </div>
+                        <span class="partner-website-badge">
+                            miraiglobalpartners.id <i class="fas fa-external-link-alt" style="font-size: 0.72rem;"></i>
+                        </span>
+                    </a>
+                    --}}
+                    <a href="https://www.instagram.com/alpa_indonesia/" target="_blank" rel="noopener noreferrer" class="partner-card-link" title="ALPA INDONESIA (Perkumpulan Lembaga Pelatihan Bahasa Jepang Seluruh Indonesia)">
+                        <div class="partner-logo-box">
+                            <img src="{{ asset('images/partnership/ALPA Indonesia.png') }}" alt="ALPA Indonesia - Perkumpulan Lembaga Pelatihan Bahasa Jepang" class="logo-alpa">
+                        </div>
+                        <span class="partner-website-badge">
+                            @alpa_indonesia <i class="fab fa-instagram" style="font-size: 0.85rem;"></i>
+                        </span>
+                    </a>
+                    <a href="https://www.fitalenta.co.id/" target="_blank" rel="noopener noreferrer" class="partner-card-link" title="Fitalenta - Empowering People">
+                        <div class="partner-logo-box">
+                            <img src="{{ asset('images/partnership/fitalenta.png') }}" alt="Fitalenta - Empowering People" class="logo-wide">
+                        </div>
+                        <span class="partner-website-badge">
+                            fitalenta.co.id <i class="fas fa-external-link-alt" style="font-size: 0.72rem;"></i>
+                        </span>
+                    </a>
+                    <a href="https://kemnaker.go.id" target="_blank" rel="noopener noreferrer" class="partner-card-link" title="Kementerian Ketenagakerjaan Republik Indonesia (Kemnaker RI)">
+                        <div class="partner-logo-box">
+                            <img src="{{ asset('images/partnership/kemnaker.png') }}" alt="Kementerian Ketenagakerjaan Republik Indonesia" class="logo-wide">
+                        </div>
+                        <span class="partner-website-badge">
+                            KEMNAKER RI <i class="fas fa-external-link-alt" style="font-size: 0.72rem;"></i>
+                        </span>
+                    </a>
+                    <a href="https://bp2mi.go.id" target="_blank" rel="noopener noreferrer" class="partner-card-link" title="Kementerian Pelindungan Pekerja Migran Indonesia / BP2MI">
+                        <div class="partner-logo-box">
+                            <img src="{{ asset('images/partnership/kp2mi.png') }}" alt="Kementerian Pelindungan Pekerja Migran Indonesia / BP2MI" class="logo-wide">
+                        </div>
+                        <span class="partner-website-badge">
+                            KP2MI / BP2MI <i class="fas fa-external-link-alt" style="font-size: 0.72rem;"></i>
+                        </span>
+                    </a>
+                    <a href="https://bnsp.go.id" target="_blank" rel="noopener noreferrer" class="partner-card-link" title="Badan Nasional Sertifikasi Profesi (BNSP)">
+                        <div class="partner-logo-box">
+                            <img src="{{ asset('images/partnership/bnsp.png') }}" alt="Badan Nasional Sertifikasi Profesi (BNSP)" class="logo-wide">
+                        </div>
+                        <span class="partner-website-badge">
+                            BNSP <i class="fas fa-external-link-alt" style="font-size: 0.72rem;"></i>
+                        </span>
+                    </a>
+                    <a href="https://kemenkumham.go.id" target="_blank" rel="noopener noreferrer" class="partner-card-link" title="Pengayoman - Kementerian Hukum RI">
+                        <div class="partner-logo-box">
+                            <img src="{{ asset('images/partnership/pengayoman.png') }}" alt="Pengayoman - Kementerian Hukum Republik Indonesia" class="logo-emblem">
+                        </div>
+                        <span class="partner-website-badge">
+                            PENGAYOMAN <i class="fas fa-external-link-alt" style="font-size: 0.72rem;"></i>
+                        </span>
+                    </a>
+                </div>
+
+                <!-- Group 2 (Duplikasi untuk efek continuous infinite loop) -->
+                <div class="partners-marquee-group" aria-hidden="true">
+                    {{--
+                    <a href="https://miraiglobalpartners.id" target="_blank" rel="noopener noreferrer" class="partner-card-link" title="Mirai Global Partners (DreamGuide)">
+                        <div class="partner-logo-box">
+                            <img src="{{ asset('images/partnership/dreamguide.png') }}" alt="DreamGuide - Mirai Global Partners" class="logo-dreamguide">
+                        </div>
+                        <span class="partner-website-badge">
+                            miraiglobalpartners.id <i class="fas fa-external-link-alt" style="font-size: 0.72rem;"></i>
+                        </span>
+                    </a>
+                    --}}
+                    <a href="https://www.instagram.com/alpa_indonesia/" target="_blank" rel="noopener noreferrer" class="partner-card-link" title="ALPA INDONESIA (Perkumpulan Lembaga Pelatihan Bahasa Jepang Seluruh Indonesia)">
+                        <div class="partner-logo-box">
+                            <img src="{{ asset('images/partnership/ALPA Indonesia.png') }}" alt="ALPA Indonesia - Perkumpulan Lembaga Pelatihan Bahasa Jepang" class="logo-alpa">
+                        </div>
+                        <span class="partner-website-badge">
+                            @alpa_indonesia <i class="fab fa-instagram" style="font-size: 0.85rem;"></i>
+                        </span>
+                    </a>
+                    <a href="https://www.fitalenta.co.id/" target="_blank" rel="noopener noreferrer" class="partner-card-link" title="Fitalenta - Empowering People">
+                        <div class="partner-logo-box">
+                            <img src="{{ asset('images/partnership/fitalenta.png') }}" alt="Fitalenta - Empowering People" class="logo-wide">
+                        </div>
+                        <span class="partner-website-badge">
+                            fitalenta.co.id <i class="fas fa-external-link-alt" style="font-size: 0.72rem;"></i>
+                        </span>
+                    </a>
+                    <a href="https://kemnaker.go.id" target="_blank" rel="noopener noreferrer" class="partner-card-link" title="Kementerian Ketenagakerjaan Republik Indonesia (Kemnaker RI)">
+                        <div class="partner-logo-box">
+                            <img src="{{ asset('images/partnership/kemnaker.png') }}" alt="Kementerian Ketenagakerjaan Republik Indonesia" class="logo-wide">
+                        </div>
+                        <span class="partner-website-badge">
+                            KEMNAKER RI <i class="fas fa-external-link-alt" style="font-size: 0.72rem;"></i>
+                        </span>
+                    </a>
+                    <a href="https://bp2mi.go.id" target="_blank" rel="noopener noreferrer" class="partner-card-link" title="Kementerian Pelindungan Pekerja Migran Indonesia / BP2MI">
+                        <div class="partner-logo-box">
+                            <img src="{{ asset('images/partnership/kp2mi.png') }}" alt="Kementerian Pelindungan Pekerja Migran Indonesia / BP2MI" class="logo-wide">
+                        </div>
+                        <span class="partner-website-badge">
+                            KP2MI / BP2MI <i class="fas fa-external-link-alt" style="font-size: 0.72rem;"></i>
+                        </span>
+                    </a>
+                    <a href="https://bnsp.go.id" target="_blank" rel="noopener noreferrer" class="partner-card-link" title="Badan Nasional Sertifikasi Profesi (BNSP)">
+                        <div class="partner-logo-box">
+                            <img src="{{ asset('images/partnership/bnsp.png') }}" alt="Badan Nasional Sertifikasi Profesi (BNSP)" class="logo-wide">
+                        </div>
+                        <span class="partner-website-badge">
+                            BNSP <i class="fas fa-external-link-alt" style="font-size: 0.72rem;"></i>
+                        </span>
+                    </a>
+                    <a href="https://kemenkumham.go.id" target="_blank" rel="noopener noreferrer" class="partner-card-link" title="Pengayoman - Kementerian Hukum RI">
+                        <div class="partner-logo-box">
+                            <img src="{{ asset('images/partnership/pengayoman.png') }}" alt="Pengayoman - Kementerian Hukum Republik Indonesia" class="logo-emblem">
+                        </div>
+                        <span class="partner-website-badge">
+                            PENGAYOMAN <i class="fas fa-external-link-alt" style="font-size: 0.72rem;"></i>
+                        </span>
+                    </a>
+                </div>
+            </div>
         </div>
     </section>
 
-    <!-- Testimonials Section -->
+    <!-- Testimonials Section (Disembunyikan Sementara) -->
+    {{-- 
     <section style="background-color: var(--light-bg); padding-top: 4rem;">
         <h2 class="section-title" data-aos="fade-up">{{ __('Kisah Sukses Alumni') }}</h2>
         <div class="grid">
@@ -101,15 +732,21 @@
             </div>
         </div>
     </section>
+    --}}
 
     @if(count($achievements) > 0)
         <section style="background-color: var(--light-bg);">
             <h2 class="section-title" data-aos="fade-up">{{ __('Pencapaian Kami') }}</h2>
             <div class="grid">
                 @foreach($achievements as $index => $achievement)
-                    <div class="card" data-aos="fade-up" data-aos-delay="{{ $index * 100 }}">
+                    <div class="card @if($achievement->created_at && $achievement->created_at->diffInDays(now()) <= 7) new-item-glow @endif" data-aos="fade-up" data-aos-delay="{{ $index * 100 }}">
                         <div class="card-body">
-                            <h3 class="card-title">{{ app()->getLocale() == 'ja' && $achievement->title_ja ? $achievement->title_ja : $achievement->title }}</h3>
+                            <h3 class="card-title">
+                                {{ app()->getLocale() == 'ja' && $achievement->title_ja ? $achievement->title_ja : $achievement->title }}
+                                @if($achievement->created_at && $achievement->created_at->diffInDays(now()) <= 7)
+                                    <span class="new-badge-public">BARU</span>
+                                @endif
+                            </h3>
                             @if($achievement->year)
                                 <span class="card-date">{{ $achievement->year }}</span>
                             @endif
@@ -129,10 +766,15 @@
             <h2 class="section-title" data-aos="fade-up">{{ __('Galeri Event Terbaru') }}</h2>
             <div class="grid">
                 @foreach($galleries as $index => $gallery)
-                    <div class="card" data-aos="fade-up" data-aos-delay="{{ $index * 100 }}">
+                    <div class="card @if($gallery->created_at && $gallery->created_at->diffInDays(now()) <= 7) new-item-glow @endif" data-aos="fade-up" data-aos-delay="{{ $index * 100 }}">
                         <img src="{{ asset('storage/' . $gallery->image_path) }}" alt="{{ app()->getLocale() == 'ja' && $gallery->title_ja ? $gallery->title_ja : $gallery->title }}" class="card-img" style="cursor: pointer;" onclick="openLightbox(this.src)">
                         <div class="card-body">
-                            <h3 class="card-title">{{ (app()->getLocale() == 'ja' && $gallery->title_ja ? $gallery->title_ja : $gallery->title) ?? __('Dokumentasi Event') }}</h3>
+                            <h3 class="card-title">
+                                {{ (app()->getLocale() == 'ja' && $gallery->title_ja ? $gallery->title_ja : $gallery->title) ?? __('Dokumentasi Event') }}
+                                @if($gallery->created_at && $gallery->created_at->diffInDays(now()) <= 7)
+                                    <span class="new-badge-public">BARU</span>
+                                @endif
+                            </h3>
                             @if($gallery->date)
                                 <span class="card-date">{{ date('d M Y', strtotime($gallery->date)) }}</span>
                             @endif
@@ -158,7 +800,7 @@
                         {{ __('Berapa lama masa pelatihan sebelum berangkat ke Jepang?') }}
                     </summary>
                     <p style="margin-top: 1rem; color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">
-                        {{ __('Lama pelatihan bervariasi antara 4 hingga 6 bulan tergantung pada program yang diambil dan kemampuan dasar bahasa Jepang siswa. Kami fokus pada kelulusan ujian JLPT/JFT dan kesiapan interview.') }}
+                        {{ __('Lama pelatihan minimal 10 bulan hingga 1 tahun sesuai dengan tujuan kerja ke Jepang. Kami fokus pada kelulusan ujian JLPT/JFT dan kesiapan interview.') }}
                     </p>
                 </details>
             </div>
@@ -182,7 +824,7 @@
                         {{ __('Apakah ada batas usia untuk mendaftar?') }}
                     </summary>
                     <p style="margin-top: 1rem; color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">
-                        {{ __('Untuk program Pemagangan, usia yang disarankan adalah 18 - 25 tahun. Sementara untuk program Tokutei Ginou (SSW), batas usianya bisa lebih fleksibel hingga 35 tahun, tergantung permintaan perusahaan di Jepang.') }}
+                        {{ __('Untuk program Sekolah Bahasa, batas usia disesuaikan dengan syarat pendaftaran. Sementara untuk program Tokutei Ginou (SSW), batas usianya maksimal 30 tahun, tergantung permintaan perusahaan di Jepang.') }}
                     </p>
                 </details>
             </div>
@@ -191,3 +833,4 @@
     </section>
 
 @endsection
+

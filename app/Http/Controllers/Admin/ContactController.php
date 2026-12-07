@@ -9,7 +9,7 @@ class ContactController extends Controller
 {
     public function index()
     {
-        $contacts = Contact::latest()->get();
+        $contacts = Contact::latest()->paginate(20);
         return view('admin.contacts.index', compact('contacts'));
     }
 
@@ -19,3 +19,5 @@ class ContactController extends Controller
         return redirect()->route('admin.contacts.index')->with('success', 'Pesan berhasil dihapus.');
     }
 }
+
+

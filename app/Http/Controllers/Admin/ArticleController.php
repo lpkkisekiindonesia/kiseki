@@ -7,13 +7,13 @@ use App\Models\Article;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
-use Stichoza\GoogleTranslate\GoogleTranslate;
+
 
 class ArticleController extends Controller
 {
     public function index()
     {
-        $articles = Article::latest()->get();
+        $articles = Article::latest()->paginate(20);
         return view('admin.articles.index', compact('articles'));
     }
 
@@ -26,25 +26,44 @@ class ArticleController extends Controller
     {
         $request->validate([
             'title' => 'required|string|max:255',
+            'slug' => 'nullable|string|max:255|unique:articles,slug',
             'content' => 'required',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048'
+            'title_ja' => 'nullable|string|max:255',
+            'content_ja' => 'nullable',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:5120' // 5MB max
         ]);
 
         $data = $request->only(['title', 'content']);
-        $data['slug'] = Str::slug($request->title) . '-' . time();
+        
+        // Generate Slug
+        $slug = $request->slug ? Str::slug($request->slug) : Str::slug($request->title);
+        $originalSlug = $slug;
+        $count = 1;
+        while (\App\Models\Article::where('slug', $slug)->exists()) {
+            $slug = $originalSlug . '-' . $count++;
+        }
+        $data['slug'] = $slug;
 
         try {
-            $tr = new GoogleTranslate('ja', 'id');
-            $data['title_ja'] = $tr->translate($request->title);
-            $data['content_ja'] = $tr->translate($request->content);
+            
+            $data['title_ja'] = $request->filled('title_ja') ? $request->title_ja : \App\Services\GeminiTranslator::translate($request->title);
+            $data['content_ja'] = $request->filled('content_ja') ? $request->content_ja : \App\Services\GeminiTranslator::translate($request->content);
         } catch (\Exception $e) {
-            // Fallback if translation fails
-            $data['title_ja'] = $request->title;
-            $data['content_ja'] = $request->content;
+            $data['title_ja'] = $request->title_ja ?? $request->title;
+            $data['content_ja'] = $request->content_ja ?? $request->content;
         }
 
         if ($request->hasFile('image')) {
-            $data['image_path'] = $request->file('image')->store('articles', 'public');
+            $file = $request->file('image');
+            $filename = 'articles/' . time() . '_' . $file->hashName();
+            
+            // Compress Image (resize to max 1200px width, 80% quality)
+            $manager = new \Intervention\Image\ImageManager(new \Intervention\Image\Drivers\Gd\Driver());
+            $image = $manager->read($file);
+            $image->scale(width: 1200);
+            
+            Storage::disk('public')->put($filename, (string) $image->toJpeg(80));
+            $data['image_path'] = $filename;
         }
 
         Article::create($data);
@@ -61,31 +80,40 @@ class ArticleController extends Controller
     {
         $request->validate([
             'title' => 'required|string|max:255',
+            'slug' => 'nullable|string|max:255|unique:articles,slug,' . $article->id,
             'content' => 'required',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048'
+            'title_ja' => 'nullable|string|max:255',
+            'content_ja' => 'nullable',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:5120'
         ]);
 
         $data = $request->only(['title', 'content']);
         
-        if ($request->title !== $article->title) {
-            $data['slug'] = Str::slug($request->title) . '-' . time();
+        // Generate Slug
+        $slug = $request->slug ? Str::slug($request->slug) : Str::slug($request->title);
+        $originalSlug = $slug;
+        $count = 1;
+        while (\App\Models\Article::where('slug', $slug)->where('id', '!=', $article->id)->exists()) {
+            $slug = $originalSlug . '-' . $count++;
         }
+        $data['slug'] = $slug;
 
-        try {
-            $tr = new GoogleTranslate('ja', 'id');
-            $data['title_ja'] = $tr->translate($request->title);
-            $data['content_ja'] = $tr->translate($request->content);
-        } catch (\Exception $e) {
-            // Fallback if translation fails
-            $data['title_ja'] = $request->title;
-            $data['content_ja'] = $request->content;
-        }
+        $data['title_ja'] = $request->title_ja;
+        $data['content_ja'] = $request->content_ja;
 
         if ($request->hasFile('image')) {
             if ($article->image_path) {
                 Storage::disk('public')->delete($article->image_path);
             }
-            $data['image_path'] = $request->file('image')->store('articles', 'public');
+            $file = $request->file('image');
+            $filename = 'articles/' . time() . '_' . $file->hashName();
+            
+            $manager = new \Intervention\Image\ImageManager(new \Intervention\Image\Drivers\Gd\Driver());
+            $image = $manager->read($file);
+            $image->scale(width: 1200);
+            
+            Storage::disk('public')->put($filename, (string) $image->toJpeg(80));
+            $data['image_path'] = $filename;
         }
 
         $article->update($data);
@@ -103,3 +131,5 @@ class ArticleController extends Controller
         return redirect()->route('admin.articles.index')->with('success', 'Artikel berhasil dihapus.');
     }
 }
+
+

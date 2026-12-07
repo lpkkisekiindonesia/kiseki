@@ -6,13 +6,13 @@ use App\Http\Controllers\Controller;
 use App\Models\Gallery;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
-use Stichoza\GoogleTranslate\GoogleTranslate;
+
 
 class GalleryController extends Controller
 {
     public function index()
     {
-        $galleries = Gallery::latest()->get();
+        $galleries = Gallery::latest()->paginate(20);
         return view('admin.gallery.index', compact('galleries'));
     }
 
@@ -25,30 +25,64 @@ class GalleryController extends Controller
     {
         $request->validate([
             'title' => 'nullable',
-            'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'description' => 'nullable',
+            'images' => 'required|array',
+            'images.*' => 'file|mimes:jpeg,png,jpg,gif,mp4,mov,avi|max:20480',
             'date' => 'nullable|date'
         ]);
 
-        $imagePath = $request->file('image')->store('galleries', 'public');
-
         $title_ja = null;
-        if ($request->title) {
-            try {
-                $tr = new GoogleTranslate('ja', 'id');
-                $title_ja = $tr->translate($request->title);
-            } catch (\Exception $e) {
-                $title_ja = $request->title;
+        $description_ja = null;
+        try {
+            
+            if ($request->title) {
+                $title_ja = \App\Services\GeminiTranslator::translate($request->title);
+            }
+            if ($request->description) {
+                $description_ja = \App\Services\GeminiTranslator::translate($request->description);
+            }
+        } catch (\Exception $e) {
+            $title_ja = $request->title;
+            $description_ja = $request->description;
+        }
+
+        $files = $request->file('images');
+        $savedFiles = [];
+        $coverPath = null;
+        
+        foreach ($files as $index => $file) {
+            $extension = strtolower($file->getClientOriginalExtension());
+            $filename = 'galleries/' . time() . '_' . uniqid() . '.' . $extension;
+            
+            // Check if it's a video or image
+            if (in_array($extension, ['mp4', 'mov', 'avi'])) {
+                Storage::disk('public')->putFileAs('', $file, $filename);
+                $imagePath = $filename;
+            } else {
+                $manager = new \Intervention\Image\ImageManager(new \Intervention\Image\Drivers\Gd\Driver());
+                $image = $manager->read($file);
+                $image->scale(width: 1000);
+                Storage::disk('public')->put($filename, (string) $image->toJpeg(80));
+                $imagePath = $filename;
+            }
+            
+            $savedFiles[] = $imagePath;
+            if ($index === 0) {
+                $coverPath = $imagePath;
             }
         }
 
         Gallery::create([
             'title' => $request->title,
             'title_ja' => $title_ja,
-            'image_path' => $imagePath,
+            'description' => $request->description,
+            'description_ja' => $description_ja,
+            'image_path' => $coverPath,
+            'images' => $savedFiles,
             'date' => $request->date,
         ]);
 
-        return redirect()->route('admin.gallery.index')->with('success', 'Foto berhasil ditambahkan.');
+        return redirect()->route('admin.gallery.index')->with('success', 'Media berhasil ditambahkan.');
     }
 
     public function edit(Gallery $gallery)
@@ -60,15 +94,15 @@ class GalleryController extends Controller
     {
         $request->validate([
             'title' => 'nullable',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:5120',
             'date' => 'nullable|date'
         ]);
 
         $title_ja = $gallery->title_ja;
         if ($request->title && $request->title !== $gallery->title) {
             try {
-                $tr = new GoogleTranslate('ja', 'id');
-                $title_ja = $tr->translate($request->title);
+                
+                $title_ja = \App\Services\GeminiTranslator::translate($request->title);
             } catch (\Exception $e) {
                 $title_ja = $request->title;
             }
@@ -85,8 +119,13 @@ class GalleryController extends Controller
             if ($gallery->image_path) {
                 Storage::disk('public')->delete($gallery->image_path);
             }
-            $imagePath = $request->file('image')->store('galleries', 'public');
-            $data['image_path'] = $imagePath;
+            $file = $request->file('image');
+            $filename = 'galleries/' . time() . '_' . $file->hashName();
+            $manager = new \Intervention\Image\ImageManager(new \Intervention\Image\Drivers\Gd\Driver());
+            $image = $manager->read($file);
+            $image->scale(width: 1000);
+            Storage::disk('public')->put($filename, (string) $image->toJpeg(80));
+            $data['image_path'] = $filename;
         }
 
         $gallery->update($data);
@@ -103,3 +142,5 @@ class GalleryController extends Controller
         return redirect()->route('admin.gallery.index')->with('success', 'Foto berhasil dihapus.');
     }
 }
+
+

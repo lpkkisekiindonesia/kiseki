@@ -22,7 +22,7 @@
 
     <div class="login-card">
         <a href="{{ route('home') }}">
-            <img src="{{ asset('image/Kiseki.png') }}" alt="Kiseki Logo">
+            <img src="{{ asset('images/logo.jpeg') }}" alt="Kiseki Logo" style="border-radius: 50%; object-fit: cover;">
         </a>
         <h2 style="margin-bottom: 2rem; color: var(--dark-bg);">Admin Panel</h2>
         
@@ -47,3 +47,4 @@
 
 </body>
 </html>
+

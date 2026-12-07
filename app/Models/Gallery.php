@@ -6,5 +6,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class Gallery extends Model
 {
-    protected $fillable = ['title', 'image_path', 'date', 'title_ja'];
+    protected $fillable = ['title', 'title_ja', 'image_path', 'images', 'description', 'description_ja', 'date'];
+
+    protected $casts = [
+        'images' => 'array',
+        'date' => 'date',
+    ];
 }

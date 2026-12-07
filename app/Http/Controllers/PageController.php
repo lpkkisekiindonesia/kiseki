@@ -37,6 +37,12 @@ class PageController extends Controller
         return view('frontend.gallery', compact('galleries'));
     }
 
+    public function showGallery($id)
+    {
+        $gallery = Gallery::findOrFail($id);
+        return view('frontend.gallery_show', compact('gallery'));
+    }
+
     public function achievements()
     {
         $achievements = Achievement::latest()->get();
@@ -51,14 +57,32 @@ class PageController extends Controller
     public function submitContact(Request $request)
     {
         $request->validate([
-            'name' => 'required',
-            'email' => 'required|email',
-            'subject' => 'nullable',
-            'message' => 'required'
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|max:255',
+            'subject' => 'nullable|string|max:255',
+            'message' => 'required|string|max:5000'
         ]);
 
-        Contact::create($request->all());
+        $contact = Contact::create($request->only(['name', 'email', 'subject', 'message']));
+
+        \App\Services\AdminNotificationService::notifyNewContact($contact);
 
         return redirect()->back()->with('success', 'Pesan Anda telah berhasil dikirim!');
+    }
+
+    public function loker()
+    {
+        $lokers = \Illuminate\Support\Facades\Schema::hasTable('lokers')
+            ? \App\Models\Loker::where('is_active', true)->latest()->get()
+            : collect();
+        return view('frontend.loker', compact('lokers'));
+    }
+
+    public function sitemap()
+    {
+        $articles = \App\Models\Article::orderBy('created_at', 'desc')->get();
+        return response()->view('sitemap', [
+            'articles' => $articles,
+        ])->header('Content-Type', 'text/xml');
     }
 }

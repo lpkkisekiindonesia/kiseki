@@ -6,11 +6,11 @@
 </div>
 
 <section style="background-color: var(--light-bg);">
-    <div style="max-width: 700px; margin: 0 auto; background: var(--white); padding: 3rem; border-radius: 20px; box-shadow: var(--shadow);" data-aos="fade-up">
+    <div style="max-width: 700px; margin: 0 auto; background: var(--white); padding: clamp(1.5rem, 5vw, 3rem); border-radius: 20px; box-shadow: var(--shadow);" data-aos="fade-up">
         
         <div style="text-align: center; margin-bottom: 2rem;">
-            <h2 style="color: var(--dark-bg); font-size: 2rem;">{{ __('Daftar Sekarang') }}</h2>
-            <p style="color: var(--text-muted);">{{ __('Bergabunglah dengan program pelatihan bahasa Jepang Kiseki dan wujudkan impian karir Anda.') }}</p>
+            <h2 style="color: var(--dark-bg); font-size: clamp(1.5rem, 4vw, 2rem);">{{ __('Daftar Sekarang') }}</h2>
+            <p style="color: var(--text-muted); font-size: 0.95rem;">{{ __('Bergabunglah dengan program pelatihan bahasa Jepang Kiseki dan wujudkan impian karir Anda.') }}</p>
         </div>
 
         @if(session('success'))
@@ -48,9 +48,9 @@
                 <label>{{ __('Program Pilihan') }}</label>
                 <select name="program" class="form-control" required style="cursor: pointer;">
                     <option value="">-- {{ __('Pilih Program') }} --</option>
-                    <option value="Reguler N5-N3" {{ old('program') == 'Reguler N5-N3' ? 'selected' : '' }}>{{ __('Program Reguler Bahasa Jepang (N5 - N3)') }}</option>
-                    <option value="Pemagangan (Ginou Jisshu)" {{ old('program') == 'Pemagangan (Ginou Jisshu)' ? 'selected' : '' }}>{{ __('Program Pemagangan (Ginou Jisshu)') }}</option>
-                    <option value="Tokutei Ginou (SSW)" {{ old('program') == 'Tokutei Ginou (SSW)' ? 'selected' : '' }}>{{ __('Program Tokutei Ginou (SSW)') }}</option>
+                    <option value="Sekolah Bahasa di Shizuoka dan Osaka (Mandiri/Beasiswa)" {{ old('program') == 'Sekolah Bahasa di Shizuoka dan Osaka (Mandiri/Beasiswa)' ? 'selected' : '' }}>{{ __('Sekolah Bahasa di Shizuoka dan Osaka (Mandiri/Beasiswa)') }}</option>
+                    <option value="MAGANG (Ikuseishuro) dan Pekerja Berketerampilan Khusus (TG)" {{ old('program') == 'MAGANG (Ikuseishuro) dan Pekerja Berketerampilan Khusus (TG)' ? 'selected' : '' }}>{{ __('MAGANG (Ikuseishuro) dan Pekerja Berketerampilan Khusus (TG)') }}</option>
+                    <option value="Engineering" {{ old('program') == 'Engineering' ? 'selected' : '' }}>{{ __('Engineering') }}</option>
                 </select>
             </div>
             
@@ -59,14 +59,17 @@
                 <textarea name="message" class="form-control" rows="4">{{ old('message') }}</textarea>
             </div>
 
-            <!-- CAPTCHA Anti-Spam -->
-            <div class="form-group">
-                <label>{{ __('Keamanan: Berapa hasil dari') }} {{ $num1 }} + {{ $num2 }}?</label>
-                <input type="number" name="captcha" class="form-control" required placeholder="{{ __('Masukkan angka jawaban') }}">
+            <!-- Google reCAPTCHA v2 -->
+            <div class="form-group" style="text-align: center;">
+                <div class="g-recaptcha" data-sitekey="{{ env('RECAPTCHA_SITE_KEY', 'YOUR_SITE_KEY') }}" style="display: inline-block;"></div>
             </div>
             
             <button type="submit" class="btn btn-submit" style="margin-top: 1rem; width: 100%;">{{ __('Kirim Pendaftaran') }}</button>
         </form>
     </div>
 </section>
+
+<!-- Include Google reCAPTCHA JS -->
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
 @endsection
+

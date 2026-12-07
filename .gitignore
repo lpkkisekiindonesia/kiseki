@@ -20,3 +20,10 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+*.zip
+*.docx
+/postman
+/add_translations_staff.php
+/extract_keys.php
+/missing_keys.json
+/seed_achievements.php

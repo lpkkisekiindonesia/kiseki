@@ -27,8 +27,8 @@
                     <div>
                         <strong
                             style="display: block; margin-bottom: 0.3rem;">{{ app()->getLocale() == 'ja' ? '住所' : 'Alamat' }}</strong>
-                        <span style="color: #555;">Jl. Sadang Luhur VI, Sekeloa, Kecamatan Coblong, Kota Bandung, Jawa Barat
-                            40134</span>
+                        <span style="color: #555;">Jl. Terusan Tubagus Ismail Raya No.1, Sekeloa, Kecamatan Coblong, Kota
+                            Bandung, Jawa Barat 40132</span>
                     </div>
                 </div>
 
@@ -38,7 +38,10 @@
                     <div>
                         <strong
                             style="display: block; margin-bottom: 0.3rem;">{{ app()->getLocale() == 'ja' ? '電話番号' : 'Telepon' }}</strong>
-                        <span style="color: #555;">+62 812 3456 7890</span>
+                        <span style="color: #555;">
+                            <a href="https://wa.me/6282311677114" target="_blank" style="color: inherit; text-decoration: none;">+62 823 1167 7114 (Indonesia)</a> / 
+                            <a href="https://wa.me/6281321149892" target="_blank" style="color: inherit; text-decoration: none;">+62 813-2114-9892 (Jepang)</a>
+                        </span>
                     </div>
                 </div>
 
@@ -143,3 +146,4 @@
         }
     </style>
 @endsection
+

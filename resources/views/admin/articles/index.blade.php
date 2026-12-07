@@ -3,9 +3,7 @@
 @section('content')
         <h1 style="color: var(--dark-bg); font-size: 2rem;">Daftar Berita & Artikel</h1>
 
-        @if(session('success'))
-            <div class="alert alert-success">{{ session('success') }}</div>
-        @endif
+
 
         <a href="{{ route('admin.articles.create') }}" class="btn" style="margin-bottom: 2rem;">+ Tambah Berita</a>
 
@@ -20,8 +18,13 @@
             </thead>
             <tbody>
                 @foreach($articles as $article)
-                <tr>
-                    <td>{{ $article->title }}</td>
+                <tr @if($article->created_at && $article->created_at->diffInMinutes(now()) < 5) class="new-row" @endif>
+                    <td>
+                        {{ $article->title }}
+                        @if($article->created_at && $article->created_at->diffInMinutes(now()) < 5)
+                            <span class="new-badge">BARU</span>
+                        @endif
+                    </td>
                     <td>{{ $article->slug }}</td>
                     <td>
                         @if($article->image_path)
@@ -42,4 +45,7 @@
                 @endforeach
             </tbody>
         </table>
+<div style="margin-top: 2rem;">{{ $articles->links() }}</div>
 @endsection
+
+

@@ -20,7 +20,7 @@ class DatabaseSeeder extends Seeder
             [
                 'name' => 'Admin Kiseki',
                 'password' => \Illuminate\Support\Facades\Hash::make('kisekijapan#11'),
-                'email_verified_at' => now(), // <-- Pastikan email sudah terverifikasi
+                'email_verified_at' => now(), 
             ]
         );
 

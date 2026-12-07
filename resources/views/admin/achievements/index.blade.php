@@ -18,15 +18,30 @@
     </thead>
     <tbody>
         @forelse($achievements as $item)
-        <tr>
+        <tr @if($item->created_at && $item->created_at->diffInMinutes(now()) < 5) class="new-row" @endif>
             <td>
-                @if($item->image_path)
-                    <img src="{{ asset('storage/' . $item->image_path) }}" alt="Gambar" width="80" style="border-radius: 4px; object-fit: cover;">
+                @php
+                    $imgs = $item->all_images;
+                @endphp
+                @if(count($imgs) > 0)
+                    <div style="position: relative; display: inline-block;">
+                        <img src="{{ asset('storage/' . $imgs[0]) }}" alt="Gambar" width="80" height="55" style="border-radius: 6px; object-fit: cover; display: block;">
+                        @if(count($imgs) > 1)
+                            <span style="position: absolute; bottom: 3px; right: 3px; background: rgba(0,0,0,0.75); color: #fff; font-size: 0.65rem; padding: 1px 5px; border-radius: 3px; font-weight: bold;">
+                                {{ count($imgs) }} foto
+                            </span>
+                        @endif
+                    </div>
                 @else
-                    -
+                    <span style="color: #94a3b8;">-</span>
                 @endif
             </td>
-            <td><strong>{{ $item->title }}</strong></td>
+            <td>
+                <strong>{{ $item->title }}</strong>
+                @if($item->created_at && $item->created_at->diffInMinutes(now()) < 5)
+                    <span class="new-badge">BARU</span>
+                @endif
+            </td>
             <td>{{ $item->year ?? '-' }}</td>
             <td>{{ Str::limit($item->description, 50) }}</td>
             <td>
@@ -45,4 +60,7 @@
         @endforelse
     </tbody>
 </table>
+<div style="margin-top: 2rem;">{{ $achievements->links() }}</div>
 @endsection
+
+

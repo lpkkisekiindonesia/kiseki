@@ -21,10 +21,25 @@
                 <label>Judul Berita</label>
                 <input type="text" name="title" class="form-control" value="{{ old('title', $article->title) }}" required>
             </div>
+
+            <div class="form-group">
+                <label>Slug URL (Opsional) - <small>Format link berita, contoh: judul-berita</small></label>
+                <input type="text" name="slug" class="form-control" value="{{ old('slug', $article->slug) }}">
+            </div>
+            
+            <div class="form-group">
+                <label>Judul Berita (Bahasa Jepang) - <small>Kosongkan untuk tetap menggunakan auto-translate Google</small></label>
+                <input type="text" name="title_ja" class="form-control" value="{{ old('title_ja', $article->title_ja) }}">
+            </div>
             
             <div class="form-group">
                 <label>Konten</label>
                 <textarea name="content" class="form-control" rows="10" required>{{ old('content', $article->content) }}</textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Konten (Bahasa Jepang) - <small>Kosongkan untuk tetap menggunakan auto-translate Google</small></label>
+                <textarea name="content_ja" class="form-control" rows="10">{{ old('content_ja', $article->content_ja) }}</textarea>
             </div>
 
             <div class="form-group">
@@ -41,3 +56,4 @@
             <button type="submit" class="btn btn-submit">Perbarui Berita</button>
         </form>
 @endsection
+

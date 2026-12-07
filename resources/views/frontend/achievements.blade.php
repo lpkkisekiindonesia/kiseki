@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="page-header" style="background-image: linear-gradient(rgba(26, 26, 26, 0.8), rgba(26, 26, 26, 0.8)), url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=2070&auto=format&fit=crop');">
+<div class="page-header" style="background-image: linear-gradient(rgba(26, 26, 26, 0.8), rgba(26, 26, 26, 0.8)), url('{{ asset('images/Chourei.JPG') }}');">
     <h1>{{ __('Pencapaian') }}</h1>
 </div>
 
@@ -13,17 +13,32 @@
         @php
             $title = app()->getLocale() == 'ja' && $achievement->title_ja ? $achievement->title_ja : $achievement->title;
             $desc = app()->getLocale() == 'ja' && $achievement->description_ja ? $achievement->description_ja : $achievement->description;
-            $imageSrc = $achievement->image_path ? asset('storage/' . $achievement->image_path) : '';
+            $allImgs = array_map(function($path) {
+                return asset('storage/' . $path);
+            }, $achievement->all_images);
+            $imageSrc = count($allImgs) > 0 ? $allImgs[0] : '';
             // Escape quotes for javascript
             $jsTitle = htmlspecialchars($title, ENT_QUOTES);
             $jsDesc = preg_replace("/\r|\n/", "<br>", htmlspecialchars($desc, ENT_QUOTES));
         @endphp
-        <div class="card" data-aos="fade-up" data-aos-delay="{{ $index * 100 }}" onclick="openLightbox('{{ $imageSrc }}', '{{ $jsTitle }}', '{{ $jsDesc }}')" style="cursor: pointer; display: flex; flex-direction: column;">
-            @if($achievement->image_path)
-            <img src="{{ $imageSrc }}" alt="{{ $title }}" style="width: 100%; height: 200px; object-fit: cover; border-top-left-radius: 8px; border-top-right-radius: 8px;">
+        <div class="card @if($achievement->created_at && $achievement->created_at->diffInDays(now()) <= 7) new-item-glow @endif" data-aos="fade-up" data-aos-delay="{{ $index * 100 }}" onclick="openLightbox('{{ $imageSrc }}', '{{ $jsTitle }}', '{{ $jsDesc }}', {{ json_encode($allImgs) }})" style="cursor: pointer; display: flex; flex-direction: column;">
+            @if(count($allImgs) > 0)
+            <div style="position: relative; width: 100%; height: 200px; overflow: hidden; border-top-left-radius: 8px; border-top-right-radius: 8px;">
+                <img src="{{ $imageSrc }}" alt="{{ $title }}" style="width: 100%; height: 100%; object-fit: cover;">
+                @if(count($allImgs) > 1)
+                <span style="position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,0.7); color: #fff; font-size: 0.75rem; font-weight: 600; padding: 3px 8px; border-radius: 20px; display: inline-flex; align-items: center; gap: 4px;">
+                    <i class="fas fa-images"></i> {{ count($allImgs) }} {{ __('Foto') }}
+                </span>
+                @endif
+            </div>
             @endif
             <div class="card-body" style="flex: 1; display: flex; flex-direction: column;">
-                <h3 class="card-title">{{ $title }}</h3>
+                <h3 class="card-title">
+                    {{ $title }}
+                    @if($achievement->created_at && $achievement->created_at->diffInDays(now()) <= 7)
+                        <span class="new-badge-public">BARU</span>
+                    @endif
+                </h3>
                 @if($achievement->year)
                 <span class="card-date">{{ $achievement->year }}</span>
                 @endif
@@ -40,3 +55,5 @@
     @endif
 </section>
 @endsection
+
+
