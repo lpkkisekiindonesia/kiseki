@@ -1,0 +1,10 @@
+---
+deployment:
+  tasks:
+    - 'if [ -d "/home/kisekiin/kikise_app" ]; then export APP_DIR="/home/kisekiin/kikise_app"; elif [ -d "/home/kisekiin/kiseki_app" ]; then export APP_DIR="/home/kisekiin/kiseki_app"; else echo "Folder Laravel tidak ditemukan"; exit 1; fi'
+    - export PUBLIC_DIR="/home/kisekiin/public_html"
+    - /bin/cp -Rf app bootstrap config database lang resources routes "$APP_DIR/"
+    - /bin/cp -f artisan composer.json composer.lock "$APP_DIR/"
+    - /bin/cp -Rf public/build public/css public/images public/video "$PUBLIC_DIR/"
+    - /bin/cp -f public/robots.txt "$PUBLIC_DIR/"
+    - /bin/rm -f "$APP_DIR/storage/framework/views/"*.php
