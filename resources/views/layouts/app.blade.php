@@ -1,38 +1,75 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="{{ app()->getLocale() }}">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('meta_title', 'Kiseki | LPK Jepang')</title>
+    <title>@yield('meta_title', 'LPK Kiseki Indonesia | Pelatihan Bahasa & Kerja di Jepang')</title>
     <meta name="description"
-        content="@yield('meta_description', 'Kiseki - Lembaga Pelatihan Kerja (LPK) Bahasa Jepang Profesional. Wujudkan mimpimu bekerja dan belajar di Jepang.')">
+        content="@yield('meta_description', 'LPK Kiseki Indonesia adalah Lembaga Pelatihan Kerja (LPK) Bahasa Jepang resmi di Bandung untuk program Sekolah Bahasa, Magang (Ikuseishuro), Tokutei Ginou (SSW), dan Engineering di Jepang.')">
+    <meta name="keywords"
+        content="@yield('meta_keywords', 'LPK Jepang, LPK Kiseki Indonesia, LPK Bandung, Magang Jepang, Tokutei Ginou, SSW Jepang, Sekolah Bahasa Jepang, Visa Engineer Jepang, Kursus Bahasa Jepang')">
     <meta name="google-site-verification" content="jHICuUBkIvjGLGvKkd-6mx3IQ6RvL8Xd_IobeEU31bQ" />
+    <link rel="canonical" href="{{ url()->current() }}" />
 
     <!-- Open Graph Tags (For WhatsApp, Facebook, etc) -->
-    <meta property="og:title" content="@yield('meta_title', 'Kiseki | LPK Jepang')">
+    <meta property="og:title" content="@yield('meta_title', 'LPK Kiseki Indonesia | Pelatihan Bahasa & Kerja di Jepang')">
     <meta property="og:description"
-        content="@yield('meta_description', 'Kiseki - Lembaga Pelatihan Kerja (LPK) Bahasa Jepang Profesional. Wujudkan mimpimu bekerja dan belajar di Jepang.')">
-    <meta property="og:image" content="@yield('meta_image', asset('images/logo.jpeg'))">
+        content="@yield('meta_description', 'LPK Kiseki Indonesia - Lembaga Pelatihan Kerja Bahasa Jepang Profesional di Bandung. Wujudkan mimpimu belajar, magang, dan bekerja di Jepang.')">
+    <meta property="og:image" content="@yield('meta_image', asset('images/Homepage.jpg'))">
     <meta property="og:url" content="{{ url()->current() }}">
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="LPK Kiseki Indonesia">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="@yield('meta_title', 'Kiseki | LPK Jepang')">
+    <meta name="twitter:title" content="@yield('meta_title', 'LPK Kiseki Indonesia | Pelatihan Bahasa & Kerja di Jepang')">
     <meta name="twitter:description"
-        content="@yield('meta_description', 'Kiseki - Lembaga Pelatihan Kerja (LPK) Bahasa Jepang Profesional. Wujudkan mimpimu bekerja dan belajar di Jepang.')">
-    <meta name="twitter:image" content="@yield('meta_image', asset('images/logo.jpeg'))">
+        content="@yield('meta_description', 'LPK Kiseki Indonesia - Lembaga Pelatihan Kerja Bahasa Jepang Profesional di Bandung.')">
+    <meta name="twitter:image" content="@yield('meta_image', asset('images/Homepage.jpg'))">
 
     <!-- Favicon -->
     <link rel="icon" href="{{ asset('images/logo.jpeg') }}" type="image/jpeg">
     <link rel="shortcut icon" href="{{ asset('images/logo.jpeg') }}" type="image/jpeg">
 
-    <link rel="stylesheet" href="{{ asset('css/style.css') }}?v={{ time() }}">
+    @php
+        $cssPath = public_path('css/style.css');
+        $cssVer = file_exists($cssPath) ? filemtime($cssPath) : '20261207';
+    @endphp
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}?v={{ $cssVer }}">
     <!-- AOS Animation CSS -->
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <!-- FontAwesome for icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Structured Data (JSON-LD SEO) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "EducationalOrganization",
+        "name": "LPK Kiseki Indonesia",
+        "alternateName": "Yayasan & LPK Kiseki Indonesia",
+        "url": "{{ url('/') }}",
+        "logo": "{{ asset('images/logo.jpeg') }}",
+        "image": "{{ asset('images/Homepage.jpg') }}",
+        "description": "Lembaga Pelatihan Kerja (LPK) Bahasa Jepang resmi di Bandung yang menyelenggarakan program Sekolah Bahasa di Shizuoka & Osaka, Magang (Ikuseishuro), Tokutei Ginou (SSW), dan Engineering di Jepang.",
+        "email": "japan.edu.kiseki@gmail.com",
+        "telephone": "+62-823-1167-7114",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Jl. Terusan Tubagus Ismail Raya No.1, Sekeloa, Kecamatan Coblong",
+            "addressLocality": "Kota Bandung",
+            "addressRegion": "Jawa Barat",
+            "postalCode": "40132",
+            "addressCountry": "ID"
+        },
+        "sameAs": [
+            "https://www.instagram.com/kisein1"
+        ]
+    }
+    </script>
+    @stack('head_scripts')
+</head>
 
 <body>
 

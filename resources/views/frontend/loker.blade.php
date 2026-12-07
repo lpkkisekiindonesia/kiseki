@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
-@section('title', __('Info Loker | Kiseki'))
+@section('meta_title', __('Info Lowongan Kerja Jepang | LPK Kiseki Indonesia'))
+@section('meta_description', __('Informasi lowongan kerja resmi di Jepang terbaru (Tokutei Ginou / SSW, Magang Ikuseishuro, dan Engineering) dari LPK Kiseki Indonesia Bandung.'))
 
 @section('content')
     <div class="page-header"
@@ -93,17 +94,28 @@
                                 </div>
                             </div>
 
-                            <div style="padding: 1.5rem; background: #f8fafc; border-top: 1px solid #f1f5f9;">
+                            @php
+                                $waLokerText = "Halo Admin LPK Kiseki Indonesia, saya tertarik dengan lowongan kerja \"{$displayTitle}\" ({$displayType})" . ($displayLocation ? " di {$displayLocation}" : "") . ". Mohon informasi persyaratan dan cara pendaftarannya.";
+                                $waLokerUrl = "https://wa.me/6282311677114?text=" . urlencode($waLokerText);
+                            @endphp
+                            <div style="padding: 1.25rem 1.5rem; background: #f8fafc; border-top: 1px solid #f1f5f9; display: flex; flex-direction: column; gap: 0.65rem;">
                                 <button type="button" class="btn premium-btn"
-                                    style="width: 100%; text-align: center; border: none; cursor: pointer; background: linear-gradient(135deg, #f59e0b, #d97706); color: white; padding: 1rem; border-radius: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);"
+                                    style="width: 100%; text-align: center; border: none; cursor: pointer; background: linear-gradient(135deg, #f59e0b, #d97706); color: white; padding: 0.9rem 1rem; border-radius: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);"
                                     onclick="openLokerModal(this)" data-title="{{ $displayTitle }}"
                                     data-company="{{ $loker->company ?? '-' }}" data-type="{{ $displayType }}"
                                     data-location="{{ $displayLocation ?? '-' }}"
                                     data-salary="{{ $displaySalary }}"
                                     data-description="{{ $displayDesc }}"
-                                    data-requirements="{{ $displayReq }}">
+                                    data-requirements="{{ $displayReq }}"
+                                    data-wa-url="{{ $waLokerUrl }}">
                                     <i class="fas fa-info-circle" style="margin-right: 0.5rem;"></i> {{ __('Info Lebih Lanjut') }}
                                 </button>
+                                <a href="{{ $waLokerUrl }}" target="_blank" rel="noopener noreferrer"
+                                    style="width: 100%; text-align: center; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; background: #25D366; color: white; padding: 0.8rem 1rem; border-radius: 10px; font-weight: 700; font-size: 0.88rem; text-decoration: none; box-shadow: 0 4px 12px rgba(37, 211, 102, 0.25); transition: transform 0.2s ease, background 0.2s ease;"
+                                    onmouseover="this.style.background='#1da851'; this.style.transform='translateY(-2px)'"
+                                    onmouseout="this.style.background='#25D366'; this.style.transform='none'">
+                                    <i class="fab fa-whatsapp" style="font-size: 1.1rem;"></i> {{ __('Tanya via WhatsApp') }}
+                                </a>
                             </div>
                         </div>
                     @endforeach
@@ -188,6 +200,10 @@
             <!-- Footer Modal -->
             <div class="loker-modal-footer">
                 <button type="button" class="btn-loker-close" onclick="closeLokerModal()">{{ __('Tutup') }}</button>
+                <a href="https://wa.me/6282311677114" target="_blank" rel="noopener noreferrer" id="modalLokerWaBtn"
+                    style="background: #25D366; color: white; padding: 0.75rem 1.25rem; border-radius: 10px; font-weight: 700; font-size: 0.9rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.45rem;">
+                    <i class="fab fa-whatsapp" style="font-size: 1.05rem;"></i> {{ __('Tanya via WA') }}
+                </a>
                 <a href="{{ route('register') }}" class="btn-loker-apply">
                     <i class="fas fa-paper-plane" style="margin-right: 0.5rem;"></i> {{ __('Lamar Pekerjaan Ini') }}
                 </a>
@@ -527,6 +543,7 @@
             const salary = btn.getAttribute('data-salary') || '-';
             const desc = btn.getAttribute('data-description') || '-';
             const req = btn.getAttribute('data-requirements') || '-';
+            const waUrl = btn.getAttribute('data-wa-url') || 'https://wa.me/6282311677114';
 
             document.getElementById('modalLokerTitle').textContent = title;
             document.getElementById('modalLokerType').textContent = type;
@@ -534,6 +551,8 @@
             document.getElementById('modalLokerSalary').textContent = salary;
             document.getElementById('modalLokerDesc').textContent = desc;
             document.getElementById('modalLokerReq').textContent = req;
+            const waBtn = document.getElementById('modalLokerWaBtn');
+            if (waBtn) waBtn.setAttribute('href', waUrl);
 
             const companyEl = document.getElementById('modalLokerCompany');
             if (company.startsWith('http://') || company.startsWith('https://')) {

@@ -1,5 +1,8 @@
 @extends('layouts.app')
 
+@section('meta_title', __('Program Pelatihan | LPK Kiseki Indonesia'))
+@section('meta_description', __('Pilihan program LPK Kiseki Indonesia: Sekolah Bahasa di Shizuoka & Osaka (Mandiri/Beasiswa), Magang (Ikuseishuro) & Pekerja Berketerampilan Khusus (TG/SSW), dan Visa Engineering Jepang.'))
+
 @section('content')
     <div class="page-header"
         style="background-image: linear-gradient(rgba(26, 26, 26, 0.8), rgba(26, 26, 26, 0.8)), url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070&auto=format&fit=crop');">
@@ -305,7 +308,7 @@
                     </div>
                 </div>
 
-                <a href="{{ route('register') }}" class="btn premium-btn"
+                <a href="{{ route('register', ['program' => 'Sekolah Bahasa di Shizuoka dan Osaka (Mandiri/Beasiswa)']) }}" class="btn premium-btn"
                     style="background: linear-gradient(135deg, #22c55e, #16a34a); border: none; width: 100%; padding: 0.95rem; margin-top: 1.35rem; border-radius: 12px; font-weight: 700; letter-spacing: 0.5px; box-shadow: 0 4px 15px rgba(34, 197, 94, 0.35); text-transform: uppercase; color: white; text-align: center;">{{ __('Pendaftaran') }}</a>
             </div>
 
@@ -357,7 +360,7 @@
                     </div>
                 </div>
 
-                <a href="{{ route('register') }}" class="btn premium-btn"
+                <a href="{{ route('register', ['program' => 'MAGANG (Ikuseishuro) dan Pekerja Berketerampilan Khusus (TG)']) }}" class="btn premium-btn"
                     style="background: linear-gradient(135deg, #3b82f6, #2563eb); border: none; width: 100%; padding: 0.95rem; margin-top: 1.35rem; border-radius: 12px; font-weight: 700; letter-spacing: 0.5px; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.35); text-transform: uppercase; color: white; text-align: center;">{{ __('Pendaftaran') }}</a>
             </div>
 
@@ -429,7 +432,7 @@
                     </div>
                 </div>
 
-                <a href="{{ route('register') }}" class="btn premium-btn"
+                <a href="{{ route('register', ['program' => 'Engineering']) }}" class="btn premium-btn"
                     style="background: linear-gradient(135deg, #f59e0b, #d97706); border: none; width: 100%; padding: 0.95rem; margin-top: 1.35rem; border-radius: 12px; font-weight: 700; letter-spacing: 0.5px; box-shadow: 0 4px 15px rgba(245, 158, 11, 0.35); text-transform: uppercase; color: white; text-align: center;">{{ __('Pendaftaran') }}</a>
             </div>
         </div>

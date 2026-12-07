@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
-@section('title', __('Staff | Kiseki'))
+@section('meta_title', __('Profil Staff & Pengajar | LPK Kiseki Indonesia'))
+@section('meta_description', __('Tim pimpinan, instruktur bahasa Jepang bersertifikat, dan staff profesional LPK Kiseki Indonesia Bandung.'))
 
 @section('content')
     <div class="page-header" style="background: #1a1a1a;">

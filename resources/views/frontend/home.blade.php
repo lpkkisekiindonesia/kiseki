@@ -1,5 +1,43 @@
 @extends('layouts.app')
 
+@section('meta_title', __('LPK Kiseki Indonesia | Lembaga Pelatihan Kerja & Bahasa Jepang Bandung'))
+@section('meta_description', __('Wujudkan karir di Jepang bersama LPK Kiseki Indonesia. Program Sekolah Bahasa di Shizuoka & Osaka, Magang (Ikuseishuro), Tokutei Ginou (SSW), dan Engineering resmi di Bandung.'))
+
+@push('head_scripts')
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "Berapa lama masa pelatihan sebelum berangkat ke Jepang?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Lama pelatihan minimal 10 bulan hingga 1 tahun sesuai dengan tujuan kerja ke Jepang. Kami fokus pada kelulusan ujian JLPT/JFT dan kesiapan interview."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Apakah disediakan asrama selama pelatihan?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Ya, kami menyediakan fasilitas asrama yang nyaman dan lengkap bagi siswa yang berasal dari luar kota untuk mendukung proses belajar yang lebih intensif."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Apakah ada batas usia untuk mendaftar?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Untuk program Sekolah Bahasa, batas usia disesuaikan dengan syarat pendaftaran. Sementara untuk program Tokutei Ginou (SSW), batas usianya maksimal 30 tahun, tergantung permintaan perusahaan di Jepang."
+            }
+        }
+    ]
+}
+</script>
+@endpush
+
 @section('content')
     <header class="hero">
         <img src="{{ asset('images/Homepage.jpg') }}" alt="Homepage Kiseki" class="hero-image" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; z-index: 0;">
@@ -16,7 +54,7 @@
             <!-- Left: Video -->
             <div data-aos="fade-right">
                 <div style="border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); position: relative;">
-                    <video controls autoplay muted loop playsinline style="width: 100%; display: block;">
+                    <video controls muted loop playsinline preload="metadata" poster="{{ asset('images/Homepage.jpg') }}" style="width: 100%; display: block;">
                         <source src="{{ asset('video/lp_fiks.mp4') }}" type="video/mp4">
                         {{ __('Browser Anda tidak mendukung tag video.') }}
                     </video>
@@ -246,7 +284,7 @@
                     </div>
                 </div>
                 
-                <a href="{{ route('register') }}" class="btn premium-btn" style="background: linear-gradient(135deg, #22c55e, #16a34a); border: none; width: 100%; padding: 0.95rem; margin-top: 1.35rem; border-radius: 12px; font-weight: 700; letter-spacing: 0.5px; box-shadow: 0 4px 15px rgba(34, 197, 94, 0.35); text-transform: uppercase; color: white;">{{ __('Pendaftaran') }}</a>
+                <a href="{{ route('register', ['program' => 'Sekolah Bahasa di Shizuoka dan Osaka (Mandiri/Beasiswa)']) }}" class="btn premium-btn" style="background: linear-gradient(135deg, #22c55e, #16a34a); border: none; width: 100%; padding: 0.95rem; margin-top: 1.35rem; border-radius: 12px; font-weight: 700; letter-spacing: 0.5px; box-shadow: 0 4px 15px rgba(34, 197, 94, 0.35); text-transform: uppercase; color: white;">{{ __('Pendaftaran') }}</a>
             </div>
     
             <!-- Card 2 -->
@@ -315,7 +353,7 @@
                     </div>
                 </div>
                 
-                <a href="{{ route('register') }}" class="btn premium-btn" style="background: linear-gradient(135deg, #3b82f6, #2563eb); border: none; width: 100%; padding: 0.95rem; margin-top: 1.35rem; border-radius: 12px; font-weight: 700; letter-spacing: 0.5px; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.35); text-transform: uppercase; color: white;">{{ __('Pendaftaran') }}</a>
+                <a href="{{ route('register', ['program' => 'MAGANG (Ikuseishuro) dan Pekerja Berketerampilan Khusus (TG)']) }}" class="btn premium-btn" style="background: linear-gradient(135deg, #3b82f6, #2563eb); border: none; width: 100%; padding: 0.95rem; margin-top: 1.35rem; border-radius: 12px; font-weight: 700; letter-spacing: 0.5px; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.35); text-transform: uppercase; color: white;">{{ __('Pendaftaran') }}</a>
             </div>
     
             <!-- Card 3 -->
@@ -384,7 +422,7 @@
                     </div>
                 </div>
                 
-                <a href="{{ route('register') }}" class="btn premium-btn" style="background: linear-gradient(135deg, #f59e0b, #d97706); border: none; width: 100%; padding: 0.95rem; margin-top: 1.35rem; border-radius: 12px; font-weight: 700; letter-spacing: 0.5px; box-shadow: 0 4px 15px rgba(245, 158, 11, 0.35); text-transform: uppercase; color: white;">{{ __('Pendaftaran') }}</a>
+                <a href="{{ route('register', ['program' => 'Engineering']) }}" class="btn premium-btn" style="background: linear-gradient(135deg, #f59e0b, #d97706); border: none; width: 100%; padding: 0.95rem; margin-top: 1.35rem; border-radius: 12px; font-weight: 700; letter-spacing: 0.5px; box-shadow: 0 4px 15px rgba(245, 158, 11, 0.35); text-transform: uppercase; color: white;">{{ __('Pendaftaran') }}</a>
             </div>
         </div>
     </section>
@@ -767,7 +805,7 @@
             <div class="grid">
                 @foreach($galleries as $index => $gallery)
                     <div class="card @if($gallery->created_at && $gallery->created_at->diffInDays(now()) <= 7) new-item-glow @endif" data-aos="fade-up" data-aos-delay="{{ $index * 100 }}">
-                        <img src="{{ asset('storage/' . $gallery->image_path) }}" alt="{{ app()->getLocale() == 'ja' && $gallery->title_ja ? $gallery->title_ja : $gallery->title }}" class="card-img" style="cursor: pointer;" onclick="openLightbox(this.src)">
+                        <img src="{{ asset('storage/' . $gallery->image_path) }}" loading="lazy" alt="{{ app()->getLocale() == 'ja' && $gallery->title_ja ? $gallery->title_ja : $gallery->title }}" class="card-img" style="cursor: pointer;" onclick="openLightbox(this.src)">
                         <div class="card-body">
                             <h3 class="card-title">
                                 {{ (app()->getLocale() == 'ja' && $gallery->title_ja ? $gallery->title_ja : $gallery->title) ?? __('Dokumentasi Event') }}

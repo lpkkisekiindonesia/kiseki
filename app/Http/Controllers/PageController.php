@@ -56,6 +56,11 @@ class PageController extends Controller
 
     public function submitContact(Request $request)
     {
+        // Honeypot check: bot yang mengisi field tersembunyi diabaikan secara halus
+        if ($request->filled('website_url')) {
+            return redirect()->back()->with('success', 'Pesan Anda telah berhasil dikirim!');
+        }
+
         $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255',

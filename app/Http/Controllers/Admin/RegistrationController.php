@@ -4,21 +4,58 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Registration;
+use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Collection;
 
 class RegistrationController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $registrations = Registration::latest()->paginate(20);
-        return view('admin.registrations.index', compact('registrations'));
+        $query = Registration::latest();
+
+        if ($request->filled('q')) {
+            $search = trim($request->input('q'));
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                  ->orWhere('email', 'like', "%{$search}%")
+                  ->orWhere('phone', 'like', "%{$search}%");
+            });
+        }
+
+        if ($request->filled('program')) {
+            $query->where('program', $request->input('program'));
+        }
+
+        $registrations = $query->paginate(20)->withQueryString();
+        $programs = Registration::whereNotNull('program')
+            ->where('program', '!=', '')
+            ->distinct()
+            ->orderBy('program')
+            ->pluck('program');
+
+        return view('admin.registrations.index', compact('registrations', 'programs'));
     }
 
-    public function export(): Response
+    public function export(Request $request): Response
     {
         $filename = 'Data_Pendaftar_LPK_Kiseki_' . date('Y-m-d_His') . '.xlsx';
-        $registrations = Registration::latest()->get();
+        $query = Registration::latest();
+
+        if ($request->filled('q')) {
+            $search = trim($request->input('q'));
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                  ->orWhere('email', 'like', "%{$search}%")
+                  ->orWhere('phone', 'like', "%{$search}%");
+            });
+        }
+
+        if ($request->filled('program')) {
+            $query->where('program', $request->input('program'));
+        }
+
+        $registrations = $query->get();
 
         $xlsxBinary = $this->generateRegistrationsXlsx($registrations);
 

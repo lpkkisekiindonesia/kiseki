@@ -1,16 +1,16 @@
 @extends('layouts.app')
 
-@section('content')
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+@section('meta_title', __('Hubungi Kami | LPK Kiseki Indonesia'))
+@section('meta_description', __('Hubungi LPK Kiseki Indonesia di Bandung untuk konsultasi program Sekolah Bahasa di Jepang, Magang (Ikuseishuro), Tokutei Ginou (SSW), dan Engineering.'))
 
+@section('content')
     <div class="page-header"
         style="background-image: linear-gradient(rgba(26, 26, 26, 0.8), rgba(26, 26, 26, 0.8)), url('https://images.unsplash.com/photo-1516321497487-e288fb19713f?q=80&w=2070&auto=format&fit=crop');">
         <h1>{{ app()->getLocale() == 'ja' ? 'お問い合わせ' : 'Hubungi Kami' }}</h1>
     </div>
 
-    <section style="background-color: white; padding: 4rem 0;">
-        <div
-            style="max-width: 1200px; margin: 0 auto; padding: 0 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;">
+    <section class="contact-section">
+        <div class="contact-container">
 
             <!-- Kolom Informasi & Peta -->
             <div data-aos="fade-right">
@@ -85,9 +85,8 @@
 
             <!-- Kolom Form Pesan -->
             <div data-aos="fade-left">
-                <div
-                    style="background: var(--light-bg); padding: 3rem; border-radius: 12px; box-shadow: var(--shadow); height: 100%; box-sizing: border-box;">
-                    <h2 style="color: var(--dark-bg); margin-bottom: 2rem;">
+                <div class="contact-form-card">
+                    <h2 style="color: var(--dark-bg); margin-bottom: 1.75rem;">
                         {{ app()->getLocale() == 'ja' ? 'メッセージを送る' : 'Tinggalkan Pesan' }}
                     </h2>
 
@@ -100,35 +99,40 @@
 
                     <form action="{{ route('contact.submit') }}" method="POST" style="max-width: 100%;">
                         @csrf
+                        <!-- Honeypot Anti-Spam (Tersembunyi untuk pengguna asli) -->
+                        <div style="position: absolute; left: -9999px; top: -9999px;" aria-hidden="true">
+                            <label for="website_url">Website</label>
+                            <input type="text" name="website_url" id="website_url" tabindex="-1" autocomplete="off">
+                        </div>
                         <div class="form-group" style="margin-bottom: 1.5rem; text-align: left;">
                             <label for="name"
                                 style="display: block; margin-bottom: 0.5rem; font-weight: 500;">{{ app()->getLocale() == 'ja' ? '氏名' : 'Nama Lengkap' }}</label>
                             <input type="text" name="name" id="name"
-                                style="width: 100%; padding: 0.8rem; border: 1px solid #ccc; border-radius: 8px; font-family: inherit;"
+                                style="width: 100%; padding: 0.85rem; border: 1px solid #cbd5e1; border-radius: 8px; font-family: inherit;"
                                 required>
                         </div>
                         <div class="form-group" style="margin-bottom: 1.5rem; text-align: left;">
                             <label for="email"
                                 style="display: block; margin-bottom: 0.5rem; font-weight: 500;">{{ app()->getLocale() == 'ja' ? 'メールアドレス' : 'Alamat Email' }}</label>
                             <input type="email" name="email" id="email"
-                                style="width: 100%; padding: 0.8rem; border: 1px solid #ccc; border-radius: 8px; font-family: inherit;"
+                                style="width: 100%; padding: 0.85rem; border: 1px solid #cbd5e1; border-radius: 8px; font-family: inherit;"
                                 required>
                         </div>
                         <div class="form-group" style="margin-bottom: 1.5rem; text-align: left;">
                             <label for="subject"
                                 style="display: block; margin-bottom: 0.5rem; font-weight: 500;">{{ app()->getLocale() == 'ja' ? '件名' : 'Subjek / Keperluan' }}</label>
                             <input type="text" name="subject" id="subject"
-                                style="width: 100%; padding: 0.8rem; border: 1px solid #ccc; border-radius: 8px; font-family: inherit;">
+                                style="width: 100%; padding: 0.85rem; border: 1px solid #cbd5e1; border-radius: 8px; font-family: inherit;">
                         </div>
                         <div class="form-group" style="margin-bottom: 2rem; text-align: left;">
                             <label for="message"
                                 style="display: block; margin-bottom: 0.5rem; font-weight: 500;">{{ app()->getLocale() == 'ja' ? 'メッセージ' : 'Pesan Anda' }}</label>
                             <textarea name="message" id="message" rows="5"
-                                style="width: 100%; padding: 0.8rem; border: 1px solid #ccc; border-radius: 8px; font-family: inherit;"
+                                style="width: 100%; padding: 0.85rem; border: 1px solid #cbd5e1; border-radius: 8px; font-family: inherit;"
                                 required></textarea>
                         </div>
                         <button type="submit" class="btn"
-                            style="width: 100%; padding: 1rem; border-radius: 8px; font-size: 1.1rem; border: none; cursor: pointer; transition: 0.3s; background-color: var(--primary-color); color: white;"
+                            style="width: 100%; padding: 1rem; border-radius: 8px; font-size: 1.05rem; border: none; cursor: pointer; transition: 0.3s; background-color: var(--primary-color); color: white;"
                             onmouseover="this.style.backgroundColor='var(--primary-hover)'"
                             onmouseout="this.style.backgroundColor='var(--primary-color)'">{{ app()->getLocale() == 'ja' ? '送信する' : 'Kirim Pesan' }}</button>
                     </form>
@@ -138,10 +142,35 @@
     </section>
 
     <style>
+        .contact-section {
+            background-color: white;
+            padding: 4rem 5%;
+        }
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3.5rem;
+            align-items: start;
+        }
+        .contact-form-card {
+            background: var(--light-bg);
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            box-sizing: border-box;
+        }
         @media (max-width: 900px) {
-            div[style*="grid-template-columns"] {
-                grid-template-columns: 1fr !important;
-                gap: 2rem !important;
+            .contact-section {
+                padding: 3rem 5%;
+            }
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 2.25rem;
+            }
+            .contact-form-card {
+                padding: 1.75rem 1.35rem;
             }
         }
     </style>

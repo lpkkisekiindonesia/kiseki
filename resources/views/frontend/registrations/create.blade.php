@@ -1,5 +1,8 @@
 @extends('layouts.app')
 
+@section('meta_title', __('Pendaftaran Online | LPK Kiseki Indonesia'))
+@section('meta_description', __('Daftar online program pelatihan bahasa Jepang, Sekolah Bahasa di Shizuoka & Osaka, Magang (Ikuseishuro), Tokutei Ginou (SSW), dan Engineering di LPK Kiseki Indonesia Bandung.'))
+
 @section('content')
 <div class="page-header" style="background-image: linear-gradient(rgba(26, 26, 26, 0.8), rgba(26, 26, 26, 0.8)), url('https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?q=80&w=1788&auto=format&fit=crop');">
     <h1>{{ __('Formulir Pendaftaran') }}</h1>
@@ -46,11 +49,14 @@
             
             <div class="form-group">
                 <label>{{ __('Program Pilihan') }}</label>
+                @php
+                    $selectedProgram = old('program', request('program'));
+                @endphp
                 <select name="program" class="form-control" required style="cursor: pointer;">
                     <option value="">-- {{ __('Pilih Program') }} --</option>
-                    <option value="Sekolah Bahasa di Shizuoka dan Osaka (Mandiri/Beasiswa)" {{ old('program') == 'Sekolah Bahasa di Shizuoka dan Osaka (Mandiri/Beasiswa)' ? 'selected' : '' }}>{{ __('Sekolah Bahasa di Shizuoka dan Osaka (Mandiri/Beasiswa)') }}</option>
-                    <option value="MAGANG (Ikuseishuro) dan Pekerja Berketerampilan Khusus (TG)" {{ old('program') == 'MAGANG (Ikuseishuro) dan Pekerja Berketerampilan Khusus (TG)' ? 'selected' : '' }}>{{ __('MAGANG (Ikuseishuro) dan Pekerja Berketerampilan Khusus (TG)') }}</option>
-                    <option value="Engineering" {{ old('program') == 'Engineering' ? 'selected' : '' }}>{{ __('Engineering') }}</option>
+                    <option value="Sekolah Bahasa di Shizuoka dan Osaka (Mandiri/Beasiswa)" {{ $selectedProgram == 'Sekolah Bahasa di Shizuoka dan Osaka (Mandiri/Beasiswa)' ? 'selected' : '' }}>{{ __('Sekolah Bahasa di Shizuoka dan Osaka (Mandiri/Beasiswa)') }}</option>
+                    <option value="MAGANG (Ikuseishuro) dan Pekerja Berketerampilan Khusus (TG)" {{ $selectedProgram == 'MAGANG (Ikuseishuro) dan Pekerja Berketerampilan Khusus (TG)' ? 'selected' : '' }}>{{ __('MAGANG (Ikuseishuro) dan Pekerja Berketerampilan Khusus (TG)') }}</option>
+                    <option value="Engineering" {{ $selectedProgram == 'Engineering' ? 'selected' : '' }}>{{ __('Engineering') }}</option>
                 </select>
             </div>
             

@@ -1,5 +1,8 @@
 @extends('layouts.app')
 
+@section('meta_title', __('Galeri Kegiatan | LPK Kiseki Indonesia'))
+@section('meta_description', __('Dokumentasi foto dan video kegiatan pelatihan bahasa Jepang, pembinaan fisik & mental (FMD), wawancara, dan keberangkatan siswa LPK Kiseki Indonesia.'))
+
 @section('content')
 <div class="page-header" style="background-image: linear-gradient(rgba(26, 26, 26, 0.8), rgba(26, 26, 26, 0.8)), url('https://images.unsplash.com/photo-1511556820780-d912e42b4980?q=80&w=2070&auto=format&fit=crop');">
     <h1>{{ __('Galeri Event') }}</h1>

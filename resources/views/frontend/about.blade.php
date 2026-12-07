@@ -1,5 +1,8 @@
 @extends('layouts.app')
 
+@section('meta_title', __('Tentang Kami | LPK Kiseki Indonesia'))
+@section('meta_description', __('Mengenal Yayasan & LPK Kiseki Indonesia di Bandung: sejarah, visi misi, legalitas resmi, dan komitmen pelatihan bahasa serta penempatan kerja ke Jepang.'))
+
 @section('content')
     <div class="page-header"
         style="background-image: linear-gradient(rgba(26, 26, 26, 0.8), rgba(26, 26, 26, 0.8)), url('{{ asset('images/Kiseki.png') }}');">

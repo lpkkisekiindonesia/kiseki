@@ -1,18 +1,46 @@
 @extends('layouts.admin')
 
 @section('content')
-    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem;">
         <div>
             <h1 style="color: var(--dark-bg); font-size: 1.8rem; margin: 0 0 0.25rem 0;">Data Calon Siswa Terdaftar</h1>
             <p style="color: var(--text-muted); margin: 0; font-size: 0.95rem;">
                 Total Pendaftar: <strong>{{ $registrations->total() }}</strong> calon siswa
+                @if(request('q') || request('program'))
+                    <span style="color: #2563eb; font-weight: 600;">(Hasil Filter)</span>
+                @endif
             </p>
         </div>
 
-        <a href="{{ route('admin.registrations.export') }}" class="btn" style="background-color: #16a34a; border-color: #16a34a; color: white; padding: 0.65rem 1.25rem; border-radius: 6px; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 0.5rem; box-shadow: 0 2px 6px rgba(22, 163, 74, 0.25);">
+        <a href="{{ route('admin.registrations.export', request()->only(['q', 'program'])) }}" class="btn" style="background-color: #16a34a; border-color: #16a34a; color: white; padding: 0.65rem 1.25rem; border-radius: 6px; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 0.5rem; box-shadow: 0 2px 6px rgba(22, 163, 74, 0.25);">
             <i class="fas fa-file-excel"></i> Export ke Excel (.XLSX)
         </a>
     </div>
+
+    <!-- Search & Program Filter Bar -->
+    <form method="GET" action="{{ route('admin.registrations.index') }}" style="background: white; padding: 1rem 1.25rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); margin-bottom: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;">
+        <div style="flex: 1; min-width: 220px; position: relative;">
+            <i class="fas fa-search" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #94a3b8; font-size: 0.9rem;"></i>
+            <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari nama, email, atau nomor WA..."
+                style="width: 100%; padding: 0.6rem 0.85rem 0.6rem 2.2rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.92rem; font-family: inherit;">
+        </div>
+        <div style="min-width: 240px;">
+            <select name="program" style="width: 100%; padding: 0.6rem 0.85rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.92rem; font-family: inherit; background: white; cursor: pointer;">
+                <option value="">-- Semua Program --</option>
+                @foreach($programs ?? [] as $prog)
+                    <option value="{{ $prog }}" {{ request('program') == $prog ? 'selected' : '' }}>{{ $prog }}</option>
+                @endforeach
+            </select>
+        </div>
+        <button type="submit" style="background-color: var(--primary-color); color: white; border: none; padding: 0.62rem 1.2rem; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 0.4rem;">
+            <i class="fas fa-filter"></i> Filter
+        </button>
+        @if(request('q') || request('program'))
+            <a href="{{ route('admin.registrations.index') }}" style="background-color: #f1f5f9; color: #475569; padding: 0.62rem 1rem; border-radius: 6px; font-weight: 600; text-decoration: none; font-size: 0.9rem;">
+                Reset
+            </a>
+        @endif
+    </form>
 
     <div style="background: white; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); overflow-x: auto;">
         <table class="admin-table" style="margin: 0;">

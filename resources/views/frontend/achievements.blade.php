@@ -1,7 +1,10 @@
 @extends('layouts.app')
 
+@section('meta_title', __('Pencapaian & Kelulusan Siswa | LPK Kiseki Indonesia'))
+@section('meta_description', __('Rekam jejak prestasi, kelulusan ujian JLPT/JFT-Basic, dan kelulusan wawancara kerja Jepang siswa LPK Kiseki Indonesia.'))
+
 @section('content')
-<div class="page-header" style="background-image: linear-gradient(rgba(26, 26, 26, 0.8), rgba(26, 26, 26, 0.8)), url('{{ asset('images/Chourei.JPG') }}');">
+<div class="page-header" style="background-image: linear-gradient(rgba(26, 26, 26, 0.8), rgba(26, 26, 26, 0.8)), url('{{ asset('images/Chourei.jpg') }}');">
     <h1>{{ __('Pencapaian') }}</h1>
 </div>
 
