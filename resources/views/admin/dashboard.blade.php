@@ -55,6 +55,11 @@
             <p style="color: var(--text-muted); margin: 1rem 0;">Tambah dan perbarui informasi lowongan kerja di Jepang.</p>
             <a href="{{ route('admin.lokers.index') }}" class="btn" style="padding: 0.5rem 1rem;">Buka</a>
         </div>
+        <div class="card" style="padding: 1.5rem; border-left: 4px solid #f59e0b;">
+            <h3>Kelola Testimoni</h3>
+            <p style="color: var(--text-muted); margin: 1rem 0;">Kelola kisah sukses dan testimoni alumni yang berangkat ke Jepang.</p>
+            <a href="{{ route('admin.testimonials.index') }}" class="btn" style="padding: 0.5rem 1rem;">Buka</a>
+        </div>
         <div class="card" style="padding: 1.5rem; border-left: 4px solid var(--primary-color);">
             <h3>Data Pendaftaran</h3>
             <p style="color: var(--text-muted); margin: 1rem 0;">Lihat data calon peserta didik.</p>

@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Gallery;
 use App\Models\Achievement;
 use App\Models\Contact;
+use App\Models\Testimonial;
 
 class PageController extends Controller
 {
@@ -13,7 +14,9 @@ class PageController extends Controller
     {
         $achievements = Achievement::latest()->take(3)->get();
         $galleries = Gallery::latest()->take(3)->get();
-        return view('frontend.home', compact('achievements', 'galleries'));
+        Testimonial::ensureTableAndSeed();
+        $testimonials = Testimonial::where('is_active', true)->orderBy('id', 'asc')->get();
+        return view('frontend.home', compact('achievements', 'galleries', 'testimonials'));
     }
 
     public function about()

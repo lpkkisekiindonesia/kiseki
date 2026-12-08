@@ -131,6 +131,7 @@
                 <a href="{{ route('admin.gallery.index') }}" class="{{ request()->routeIs('admin.gallery.*') ? 'active' : '' }}">Kelola Galeri</a>
                 <a href="{{ route('admin.achievements.index') }}" class="{{ request()->routeIs('admin.achievements.*') ? 'active' : '' }}">Kelola Pencapaian</a>
                 <a href="{{ route('admin.lokers.index') }}" class="{{ request()->routeIs('admin.lokers.*') ? 'active' : '' }}">Kelola Info Loker</a>
+                <a href="{{ route('admin.testimonials.index') }}" class="{{ request()->routeIs('admin.testimonials.*') ? 'active' : '' }}">Kelola Testimoni</a>
             </nav>
             
             <div style="margin-top: auto; padding-top: 2rem; border-top: 1px solid #333;">

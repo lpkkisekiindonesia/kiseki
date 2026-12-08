@@ -716,61 +716,297 @@
         </div>
     </section>
 
-    <!-- Testimonials Section (Disembunyikan Sementara) -->
-    {{-- 
-    <section style="background-color: var(--light-bg); padding-top: 4rem;">
-        <h2 class="section-title" data-aos="fade-up">{{ __('Kisah Sukses Alumni') }}</h2>
-        <div class="grid">
-            <div class="card" style="padding: 2rem;" data-aos="fade-up" data-aos-delay="100">
-                <div style="display: flex; align-items: center; margin-bottom: 1rem;">
-                    <img src="https://ui-avatars.com/api/?name=Andi+Saputra&background=f9a623&color=fff&rounded=true" alt="Andi" style="width: 50px; height: 50px; border-radius: 50%; margin-right: 15px;">
-                    <div>
-                        <h4 style="margin: 0; color: var(--dark-bg);">Andi Saputra</h4>
-                        <span style="font-size: 0.85rem; color: var(--text-muted);">{{ __('Pekerja Manufaktur di Osaka') }}</span>
+    <!-- Testimonials Section (Kisah Sukses Alumni) -->
+    @if(isset($testimonials) && $testimonials->count() > 0)
+        <section style="background-color: var(--light-bg); padding: 4.5rem 5%;">
+            <style>
+                .alumni-grid {
+                    display: grid;
+                    grid-template-columns: repeat(3, 1fr);
+                    gap: 2rem;
+                    max-width: 1200px;
+                    margin: 0 auto;
+                    align-items: stretch;
+                }
+                .alumni-card {
+                    background: #ffffff;
+                    border-radius: 22px;
+                    overflow: hidden;
+                    border: 1px solid #e2e8f0;
+                    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+                    display: flex;
+                    flex-direction: column;
+                    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+                }
+                .alumni-card:hover {
+                    transform: translateY(-8px);
+                    box-shadow: 0 22px 45px rgba(42, 61, 60, 0.14);
+                    border-color: rgba(249, 166, 35, 0.45);
+                }
+                .alumni-photo-wrap {
+                    position: relative;
+                    width: 100%;
+                    height: 250px;
+                    overflow: hidden;
+                    background: #1d2b2a;
+                }
+                .alumni-photo-wrap img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    object-position: center 20%;
+                    transition: transform 0.45s ease;
+                }
+                .alumni-card:hover .alumni-photo-wrap img {
+                    transform: scale(1.05);
+                }
+                .alumni-period-pill {
+                    position: absolute;
+                    top: 14px;
+                    left: 14px;
+                    background: rgba(29, 43, 42, 0.88);
+                    color: #ffffff;
+                    padding: 0.32rem 0.85rem;
+                    border-radius: 999px;
+                    font-size: 0.74rem;
+                    font-weight: 700;
+                    letter-spacing: 0.4px;
+                    backdrop-filter: blur(6px);
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 6px;
+                }
+                .alumni-card-body {
+                    padding: 1.5rem 1.65rem 1.65rem;
+                    display: flex;
+                    flex-direction: column;
+                    flex: 1;
+                }
+                .alumni-name {
+                    font-family: 'Inter', sans-serif;
+                    font-size: 1.2rem;
+                    font-weight: 800;
+                    color: #0f172a;
+                    margin: 0 0 0.35rem 0;
+                }
+                .alumni-role {
+                    font-size: 0.84rem;
+                    font-weight: 600;
+                    color: #2a3d3c;
+                    background: #f0fdf4;
+                    border: 1px solid #dcfce7;
+                    border-radius: 10px;
+                    padding: 0.45rem 0.75rem;
+                    margin-bottom: 1rem;
+                    line-height: 1.45;
+                    display: flex;
+                    align-items: flex-start;
+                    gap: 7px;
+                }
+                .alumni-quote {
+                    font-size: 0.93rem;
+                    color: #475569;
+                    line-height: 1.7;
+                    font-style: italic;
+                    margin: 0 0 1rem 0;
+                    flex: 1;
+                }
+                .alumni-footer {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 0.75rem;
+                    padding-top: 0.9rem;
+                    border-top: 1px dashed #e2e8f0;
+                    margin-top: auto;
+                }
+                .alumni-stars {
+                    color: #f59e0b;
+                    font-size: 0.85rem;
+                    display: inline-flex;
+                    gap: 2px;
+                }
+                .alumni-read-btn {
+                    background: transparent;
+                    border: 1px solid #2a3d3c;
+                    color: #2a3d3c;
+                    padding: 0.4rem 0.85rem;
+                    border-radius: 999px;
+                    font-size: 0.8rem;
+                    font-weight: 700;
+                    cursor: pointer;
+                    transition: all 0.25s ease;
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 5px;
+                }
+                .alumni-read-btn:hover {
+                    background: #2a3d3c;
+                    color: #ffffff;
+                }
+                /* Alumni Full Story Modal */
+                .alumni-modal-overlay {
+                    display: none;
+                    position: fixed;
+                    inset: 0;
+                    z-index: 99999;
+                    background: rgba(15, 23, 42, 0.75);
+                    backdrop-filter: blur(6px);
+                    align-items: center;
+                    justify-content: center;
+                    padding: 1rem;
+                }
+                .alumni-modal-overlay.active {
+                    display: flex;
+                }
+                .alumni-modal-box {
+                    background: #ffffff;
+                    border-radius: 22px;
+                    max-width: 640px;
+                    width: 100%;
+                    max-height: 90vh;
+                    overflow-y: auto;
+                    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+                    position: relative;
+                    animation: fadeInUp 0.25s ease;
+                }
+                .alumni-modal-close {
+                    position: absolute;
+                    top: 14px;
+                    right: 14px;
+                    width: 36px;
+                    height: 36px;
+                    border-radius: 50%;
+                    border: none;
+                    background: rgba(255, 255, 255, 0.92);
+                    color: #0f172a;
+                    font-size: 1.35rem;
+                    line-height: 1;
+                    cursor: pointer;
+                    z-index: 5;
+                    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+                }
+                @media (max-width: 1024px) {
+                    .alumni-grid {
+                        grid-template-columns: repeat(2, 1fr);
+                        gap: 1.5rem;
+                    }
+                }
+                @media (max-width: 768px) {
+                    .alumni-grid {
+                        grid-template-columns: 1fr;
+                        gap: 1.5rem;
+                    }
+                    .alumni-photo-wrap {
+                        height: 230px;
+                    }
+                    .alumni-card-body {
+                        padding: 1.25rem 1.35rem 1.4rem;
+                    }
+                }
+            </style>
+
+            <h2 class="section-title" data-aos="fade-up">{{ __('Kisah Sukses Alumni') }}</h2>
+            <p style="text-align: center; color: var(--text-muted); max-width: 640px; margin: -2.2rem auto 2.8rem; font-size: 1rem; line-height: 1.65;" data-aos="fade-up" data-aos-delay="100">
+                {{ __('Cerita inspiratif para alumni LPK Kiseki Indonesia yang telah berhasil belajar dan bekerja di Jepang.') }}
+            </p>
+
+            <div class="alumni-grid">
+                @foreach($testimonials as $index => $t)
+                    @php
+                        $isJa = app()->getLocale() === 'ja';
+                        $tRole = ($isJa && !empty($t->role_ja)) ? $t->role_ja : $t->role;
+                        $tQuote = ($isJa && !empty($t->quote_ja)) ? $t->quote_ja : $t->quote;
+                    @endphp
+                    <div class="alumni-card" data-aos="fade-up" data-aos-delay="{{ ($index % 3) * 100 }}">
+                        <div class="alumni-photo-wrap">
+                            <img src="{{ $t->photo_url }}" alt="{{ $t->name }}" loading="lazy">
+                            @if($t->period)
+                                <span class="alumni-period-pill">
+                                    <i class="far fa-calendar-alt" style="color: #f9a623;"></i> {{ $t->period }}
+                                </span>
+                            @endif
+                        </div>
+                        <div class="alumni-card-body">
+                            <h3 class="alumni-name">{{ $t->name }}</h3>
+                            <div class="alumni-role">
+                                <i class="fas fa-map-marker-alt" style="color: #16a34a; margin-top: 3px; flex-shrink: 0;"></i>
+                                <span>{{ $tRole }}</span>
+                            </div>
+                            <p class="alumni-quote">
+                                "{{ Str::limit($tQuote, 210) }}"
+                            </p>
+                            <div class="alumni-footer">
+                                <div class="alumni-stars" aria-label="{{ $t->rating }} bintang">
+                                    @for($s = 1; $s <= 5; $s++)
+                                        <i class="fas fa-star" style="opacity: {{ $s <= $t->rating ? '1' : '0.25' }};"></i>
+                                    @endfor
+                                </div>
+                                <button type="button" class="alumni-read-btn"
+                                    onclick="openAlumniModal(this)"
+                                    data-name="{{ $t->name }}"
+                                    data-period="{{ $t->period ?? '' }}"
+                                    data-role="{{ $tRole }}"
+                                    data-quote="{{ $tQuote }}"
+                                    data-photo="{{ $t->photo_url }}">
+                                    {{ __('Baca Cerita Lengkap') }} <i class="fas fa-arrow-right" style="font-size: 0.72rem;"></i>
+                                </button>
+                            </div>
+                        </div>
                     </div>
-                </div>
-                <p style="font-style: italic; color: var(--text-main); font-size: 0.95rem;">
-                    "{{ __('Berkat LPK Kiseki, saya bisa mewujudkan mimpi bekerja di Jepang. Pelatihan fisiknya sangat membantu saya beradaptasi dengan ritme kerja yang disiplin.') }}"
-                </p>
-                <div style="color: var(--accent-color); margin-top: 1rem; font-size: 0.9rem;">
-                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                @endforeach
+            </div>
+
+            <!-- Modal Baca Cerita Lengkap Alumni -->
+            <div id="alumniModal" class="alumni-modal-overlay" onclick="closeAlumniModal(event)">
+                <div class="alumni-modal-box" onclick="event.stopPropagation()">
+                    <button type="button" class="alumni-modal-close" onclick="closeAlumniModal()" aria-label="Tutup">&times;</button>
+                    <div style="background: linear-gradient(135deg, #1d2b2a, #2a3d3c); padding: 2rem 1.75rem 1.5rem; display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; color: white;">
+                        <img id="alumniModalPhoto" src="" alt="" style="width: 84px; height: 84px; border-radius: 50%; object-fit: cover; object-position: center 20%; border: 3px solid #f9a623; flex-shrink: 0;">
+                        <div style="flex: 1; min-width: 200px;">
+                            <span id="alumniModalPeriod" style="display: inline-block; background: rgba(249, 166, 35, 0.2); color: #fde68a; padding: 0.2rem 0.7rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; margin-bottom: 0.45rem;"></span>
+                            <h3 id="alumniModalName" style="color: #ffffff; margin: 0 0 0.25rem 0; font-family: 'Inter', sans-serif; font-size: 1.35rem; font-weight: 800;"></h3>
+                            <p id="alumniModalRole" style="margin: 0; font-size: 0.88rem; color: #cbd5e1; line-height: 1.4;"></p>
+                        </div>
+                    </div>
+                    <div style="padding: 1.75rem;">
+                        <div style="font-size: 2rem; color: #f9a623; line-height: 1; margin-bottom: 0.5rem;">&ldquo;</div>
+                        <p id="alumniModalQuote" style="color: #334155; font-size: 1rem; line-height: 1.85; white-space: pre-line; margin: 0;"></p>
+                    </div>
                 </div>
             </div>
 
-            <div class="card" style="padding: 2rem;" data-aos="fade-up" data-aos-delay="200">
-                <div style="display: flex; align-items: center; margin-bottom: 1rem;">
-                    <img src="https://ui-avatars.com/api/?name=Siti+Nurhaliza&background=2a3d3c&color=fff&rounded=true" alt="Siti" style="width: 50px; height: 50px; border-radius: 50%; margin-right: 15px;">
-                    <div>
-                        <h4 style="margin: 0; color: var(--dark-bg);">Siti Nurhaliza</h4>
-                        <span style="font-size: 0.85rem; color: var(--text-muted);">{{ __('Caregiver di Tokyo') }}</span>
-                    </div>
-                </div>
-                <p style="font-style: italic; color: var(--text-main); font-size: 0.95rem;">
-                    "{{ __('Belajar bahasa Jepang di sini sangat menyenangkan. Senseinya ramah dan metode belajarnya mudah dipahami. Saya lulus N4 hanya dalam 4 bulan!') }}"
-                </p>
-                <div style="color: var(--accent-color); margin-top: 1rem; font-size: 0.9rem;">
-                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-                </div>
-            </div>
-
-            <div class="card" style="padding: 2rem;" data-aos="fade-up" data-aos-delay="300">
-                <div style="display: flex; align-items: center; margin-bottom: 1rem;">
-                    <img src="https://ui-avatars.com/api/?name=Bagas+Pratama&background=f9a623&color=fff&rounded=true" alt="Bagas" style="width: 50px; height: 50px; border-radius: 50%; margin-right: 15px;">
-                    <div>
-                        <h4 style="margin: 0; color: var(--dark-bg);">Bagas Pratama</h4>
-                        <span style="font-size: 0.85rem; color: var(--text-muted);">{{ __('SSW Pertanian di Hokkaido') }}</span>
-                    </div>
-                </div>
-                <p style="font-style: italic; color: var(--text-main); font-size: 0.95rem;">
-                    "{{ __('Program SSW Kiseki membekali saya dengan persiapan wawancara yang matang. Dokumen diurus dengan cepat dan transparan.') }}"
-                </p>
-                <div style="color: var(--accent-color); margin-top: 1rem; font-size: 0.9rem;">
-                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
-                </div>
-            </div>
-        </div>
-    </section>
-    --}}
+            <script>
+                function openAlumniModal(btn) {
+                    document.getElementById('alumniModalName').textContent = btn.getAttribute('data-name') || '';
+                    document.getElementById('alumniModalRole').textContent = btn.getAttribute('data-role') || '';
+                    document.getElementById('alumniModalQuote').textContent = btn.getAttribute('data-quote') || '';
+                    document.getElementById('alumniModalPhoto').src = btn.getAttribute('data-photo') || '';
+                    const period = btn.getAttribute('data-period') || '';
+                    const periodEl = document.getElementById('alumniModalPeriod');
+                    if (period) {
+                        periodEl.textContent = period;
+                        periodEl.style.display = 'inline-block';
+                    } else {
+                        periodEl.style.display = 'none';
+                    }
+                    document.getElementById('alumniModal').classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                }
+                function closeAlumniModal(e) {
+                    if (e && e.target && e.target !== document.getElementById('alumniModal')) return;
+                    const modal = document.getElementById('alumniModal');
+                    if (modal) {
+                        modal.classList.remove('active');
+                        document.body.style.overflow = '';
+                    }
+                }
+                document.addEventListener('keydown', function(e) {
+                    if (e.key === 'Escape') closeAlumniModal();
+                });
+            </script>
+        </section>
+    @endif
 
     @if(count($achievements) > 0)
         <section style="background-color: var(--light-bg);">

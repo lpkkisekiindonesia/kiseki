@@ -111,6 +111,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'verified'])->group(
     Route::resource('achievements', AchievementController::class);
     Route::resource('articles', AdminArticleController::class);
     Route::resource('lokers', \App\Http\Controllers\Admin\LokerController::class);
+    Route::resource('testimonials', \App\Http\Controllers\Admin\TestimonialController::class);
     Route::get('registrations/export', [AdminRegistrationController::class, 'export'])->name('registrations.export');
     Route::get('registrations', [AdminRegistrationController::class, 'index'])->name('registrations.index');
     Route::delete('registrations/{registration}', [AdminRegistrationController::class, 'destroy'])->name('registrations.destroy');
