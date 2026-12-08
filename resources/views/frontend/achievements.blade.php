@@ -11,7 +11,7 @@
 <section>
     <h2 class="section-title">{{ __('Prestasi & Rekam Jejak') }}</h2>
     @if(count($achievements) > 0)
-    <div class="grid">
+    <div class="grid" style="grid-template-columns: repeat(auto-fill, minmax(310px, 380px)); justify-content: center; max-width: 1240px; margin: 0 auto;">
         @foreach($achievements as $index => $achievement)
         @php
             $title = app()->getLocale() == 'ja' && $achievement->title_ja ? $achievement->title_ja : $achievement->title;

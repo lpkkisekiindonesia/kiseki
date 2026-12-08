@@ -13,7 +13,7 @@
         <div style="max-width: 1200px; margin: 0 auto;">
 
             @if($lokers->count() > 0)
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 380px)); justify-content: center; gap: 2rem;">
                     @foreach($lokers as $loker)
                         @php
                             $isJa = app()->getLocale() === 'ja';

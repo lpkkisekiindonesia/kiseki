@@ -17,11 +17,11 @@
 </div>
 
 <section style="background-color: var(--light-bg); padding-top: 0; margin-top: -3rem;">
-    <div style="max-width: 800px; margin: 0 auto; background: var(--white); padding: 3rem; border-radius: 20px; box-shadow: var(--shadow);" data-aos="fade-up">
+    <div style="max-width: 800px; margin: 0 auto; background: var(--white); padding: clamp(1.5rem, 5vw, 3rem); border-radius: 20px; box-shadow: var(--shadow);" data-aos="fade-up">
         
         <div style="text-align: center; margin-bottom: 2rem;">
             <span class="card-date" style="font-size: 1rem;">{{ $article->created_at->format('d M Y') }}</span>
-            <h1 style="color: var(--dark-bg); font-size: 2.5rem; margin-top: 1rem; line-height: 1.3;">{{ app()->getLocale() == 'ja' && $article->title_ja ? $article->title_ja : $article->title }}</h1>
+            <h1 style="color: var(--dark-bg); font-size: clamp(1.55rem, 4vw, 2.4rem); margin-top: 1rem; line-height: 1.35;">{{ app()->getLocale() == 'ja' && $article->title_ja ? $article->title_ja : $article->title }}</h1>
         </div>
 
         @if($article->image_path)
