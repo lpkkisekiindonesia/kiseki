@@ -4,38 +4,39 @@
 @section('meta_description', __('Wujudkan karir di Jepang bersama LPK Kiseki Indonesia. Program Sekolah Bahasa di Shizuoka & Osaka, Magang (Ikuseishuro), Tokutei Ginou (SSW), dan Engineering resmi di Bandung.'))
 
 @push('head_scripts')
-<script type="application/ld+json">
-{
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-        {
-            "@type": "Question",
-            "name": "Berapa lama masa pelatihan sebelum berangkat ke Jepang?",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Lama pelatihan minimal 10 bulan hingga 1 tahun sesuai dengan tujuan kerja ke Jepang. Kami fokus pada kelulusan ujian JLPT/JFT dan kesiapan interview."
-            }
-        },
-        {
-            "@type": "Question",
-            "name": "Apakah disediakan asrama selama pelatihan?",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Ya, kami menyediakan fasilitas asrama yang nyaman dan lengkap bagi siswa yang berasal dari luar kota untuk mendukung proses belajar yang lebih intensif."
-            }
-        },
-        {
-            "@type": "Question",
-            "name": "Apakah ada batas usia untuk mendaftar?",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Untuk program Sekolah Bahasa, batas usia disesuaikan dengan syarat pendaftaran. Sementara untuk program Tokutei Ginou (SSW), batas usianya maksimal 30 tahun, tergantung permintaan perusahaan di Jepang."
-            }
-        }
-    ]
-}
-</script>
+@php
+    $faqSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'FAQPage',
+        'mainEntity' => [
+            [
+                '@type' => 'Question',
+                'name' => 'Berapa lama masa pelatihan sebelum berangkat ke Jepang?',
+                'acceptedAnswer' => [
+                    '@type' => 'Answer',
+                    'text' => 'Lama pelatihan minimal 10 bulan hingga 1 tahun sesuai dengan tujuan kerja ke Jepang. Kami fokus pada kelulusan ujian JLPT/JFT dan kesiapan interview.',
+                ],
+            ],
+            [
+                '@type' => 'Question',
+                'name' => 'Apakah disediakan asrama selama pelatihan?',
+                'acceptedAnswer' => [
+                    '@type' => 'Answer',
+                    'text' => 'Ya, kami menyediakan fasilitas asrama yang nyaman dan lengkap bagi siswa yang berasal dari luar kota untuk mendukung proses belajar yang lebih intensif.',
+                ],
+            ],
+            [
+                '@type' => 'Question',
+                'name' => 'Apakah ada batas usia untuk mendaftar?',
+                'acceptedAnswer' => [
+                    '@type' => 'Answer',
+                    'text' => 'Untuk program Sekolah Bahasa, batas usia disesuaikan dengan syarat pendaftaran. Sementara untuk program Tokutei Ginou (SSW), batas usianya maksimal 30 tahun, tergantung permintaan perusahaan di Jepang.',
+                ],
+            ],
+        ],
+    ];
+@endphp
+<script type="application/ld+json">{!! json_encode($faqSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 @endpush
 
 @section('content')

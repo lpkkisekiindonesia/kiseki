@@ -43,31 +43,32 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- Structured Data (JSON-LD SEO) -->
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "EducationalOrganization",
-        "name": "LPK Kiseki Indonesia",
-        "alternateName": "Yayasan & LPK Kiseki Indonesia",
-        "url": "{{ url('/') }}",
-        "logo": "{{ asset('images/logo.jpeg') }}",
-        "image": "{{ asset('images/Homepage.jpg') }}",
-        "description": "Lembaga Pelatihan Kerja (LPK) Bahasa Jepang resmi di Bandung yang menyelenggarakan program Sekolah Bahasa di Shizuoka & Osaka, Magang (Ikuseishuro), Tokutei Ginou (SSW), dan Engineering di Jepang.",
-        "email": "japan.edu.kiseki@gmail.com",
-        "telephone": "+62-823-1167-7114",
-        "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "Jl. Terusan Tubagus Ismail Raya No.1, Sekeloa, Kecamatan Coblong",
-            "addressLocality": "Kota Bandung",
-            "addressRegion": "Jawa Barat",
-            "postalCode": "40132",
-            "addressCountry": "ID"
-        },
-        "sameAs": [
-            "https://www.instagram.com/kisein1"
-        ]
-    }
-    </script>
+    @php
+        $orgSchema = [
+            '@context' => 'https://schema.org',
+            '@type' => 'EducationalOrganization',
+            'name' => 'LPK Kiseki Indonesia',
+            'alternateName' => 'Yayasan & LPK Kiseki Indonesia',
+            'url' => url('/'),
+            'logo' => asset('images/logo.jpeg'),
+            'image' => asset('images/Homepage.jpg'),
+            'description' => 'Lembaga Pelatihan Kerja (LPK) Bahasa Jepang resmi di Bandung yang menyelenggarakan program Sekolah Bahasa di Shizuoka & Osaka, Magang (Ikuseishuro), Tokutei Ginou (SSW), dan Engineering di Jepang.',
+            'email' => 'japan.edu.kiseki@gmail.com',
+            'telephone' => '+62-823-1167-7114',
+            'address' => [
+                '@type' => 'PostalAddress',
+                'streetAddress' => 'Jl. Terusan Tubagus Ismail Raya No.1, Sekeloa, Kecamatan Coblong',
+                'addressLocality' => 'Kota Bandung',
+                'addressRegion' => 'Jawa Barat',
+                'postalCode' => '40132',
+                'addressCountry' => 'ID',
+            ],
+            'sameAs' => [
+                'https://www.instagram.com/kisein1',
+            ],
+        ];
+    @endphp
+    <script type="application/ld+json">{!! json_encode($orgSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
     @stack('head_scripts')
 </head>
 
