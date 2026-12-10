@@ -924,15 +924,6 @@
                 {{ __('Cerita inspiratif para alumni LPK Kiseki Indonesia yang telah berhasil belajar dan bekerja di Jepang.') }}
             </p>
 
-            <!-- Petunjuk Swipe Khusus Android / Mobile -->
-            <div class="md:hidden flex justify-center mb-4">
-                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-semibold text-slate-600 shadow-xs">
-                    <i class="fas fa-hand-pointer text-[#f9a623]"></i>
-                    <!--<span>{{ __('Geser ke samping untuk kisah alumni lain') }}</span> -->
-                    <i class="fas fa-arrows-alt-h text-slate-400"></i>
-                </span>
-            </div>
-
             <div class="alumni-grid no-scrollbar">
                 @foreach($testimonials as $index => $t)
                     @php
