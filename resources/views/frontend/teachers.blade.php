@@ -25,11 +25,24 @@
                 background-attachment: scroll !important;
                 background-size: cover, 100% auto !important;
                 background-position: center top !important;
+                padding: 3rem 0 !important;
+            }
+            .staff-container {
+                padding: 0 1.25rem !important;
+            }
+            .staff-section-heading {
+                font-size: 1.45rem !important;
+                margin-bottom: 1.35rem !important;
+            }
+            .staff-modal {
+                width: 94% !important;
+                max-height: 88dvh !important;
+                border-radius: 18px !important;
             }
         }
     </style>
     <section class="bg-staff">
-        <div style="max-width: 1200px; margin: 0 auto; padding: 0 2rem; position: relative;">
+        <div class="staff-container" style="max-width: 1200px; margin: 0 auto; padding: 0 2rem; position: relative;">
 
             <!-- Header Bagan seperti referensi -->
             <div
@@ -49,7 +62,7 @@
             </div>
 
             <!-- Dewan Pimpinan -->
-            <h3 style="text-align: center; font-size: 2rem; color: var(--dark-bg); margin-bottom: 2rem;" data-aos="fade-up">
+            <h3 class="staff-section-heading" style="text-align: center; font-size: 2rem; color: var(--dark-bg); margin-bottom: 2rem;" data-aos="fade-up">
                 {{ __('Dewan Pimpinan') }}</h3>
             <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 2rem; margin-bottom: 4rem;">
                 <!-- Pembina -->
@@ -91,7 +104,7 @@
             </div>
 
             <!-- Perekrutan -->
-            <h3 style="text-align: center; font-size: 2rem; color: var(--dark-bg); margin-bottom: 2rem;" data-aos="fade-up">
+            <h3 class="staff-section-heading" style="text-align: center; font-size: 2rem; color: var(--dark-bg); margin-bottom: 2rem;" data-aos="fade-up">
                 {{ __('Perekrutan') }}</h3>
             <div style="display: flex; justify-content: center; margin-bottom: 4rem;">
                 <div style="background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); padding: 2rem 1.5rem; text-align: center; cursor: pointer; transition: all 0.3s; width: 100%; max-width: 280px;"
@@ -111,7 +124,7 @@
             </div>
 
             <!-- Tim Pendidikan -->
-            <h3 style="text-align: center; font-size: 2rem; color: var(--dark-bg); margin-bottom: 2rem;" data-aos="fade-up">
+            <h3 class="staff-section-heading" style="text-align: center; font-size: 2rem; color: var(--dark-bg); margin-bottom: 2rem;" data-aos="fade-up">
                 {{ __('Tim Pendidikan Bahasa Jepang') }}</h3>
 
             <div style="display: flex; justify-content: center; margin-bottom: 2rem;">
@@ -183,7 +196,7 @@
             </div>
 
             <!-- Administrasi & Humas -->
-            <h3 style="text-align: center; font-size: 2rem; color: var(--dark-bg); margin-bottom: 2rem;" data-aos="fade-up">
+            <h3 class="staff-section-heading" style="text-align: center; font-size: 2rem; color: var(--dark-bg); margin-bottom: 2rem;" data-aos="fade-up">
                 {{ __('Administrasi & IT') }}</h3>
 
             <div style="display: flex; justify-content: center; margin-bottom: 2rem;">

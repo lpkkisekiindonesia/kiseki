@@ -3,7 +3,9 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#1d2b2a">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>@yield('meta_title', 'LPK Kiseki Indonesia | Pelatihan Bahasa & Kerja di Jepang')</title>
     <meta name="description"
         content="@yield('meta_description', 'LPK Kiseki Indonesia adalah Lembaga Pelatihan Kerja (LPK) Bahasa Jepang resmi di Bandung untuk program Sekolah Bahasa, Magang (Ikuseishuro), Tokutei Ginou (SSW), dan Engineering di Jepang.')">
@@ -13,7 +15,8 @@
     <link rel="canonical" href="{{ url()->current() }}" />
 
     <!-- Open Graph Tags (For WhatsApp, Facebook, etc) -->
-    <meta property="og:title" content="@yield('meta_title', 'LPK Kiseki Indonesia | Pelatihan Bahasa & Kerja di Jepang')">
+    <meta property="og:title"
+        content="@yield('meta_title', 'LPK Kiseki Indonesia | Pelatihan Bahasa & Kerja di Jepang')">
     <meta property="og:description"
         content="@yield('meta_description', 'LPK Kiseki Indonesia - Lembaga Pelatihan Kerja Bahasa Jepang Profesional di Bandung. Wujudkan mimpimu belajar, magang, dan bekerja di Jepang.')">
     <meta property="og:image" content="@yield('meta_image', asset('images/Homepage.jpg'))">
@@ -23,7 +26,8 @@
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="@yield('meta_title', 'LPK Kiseki Indonesia | Pelatihan Bahasa & Kerja di Jepang')">
+    <meta name="twitter:title"
+        content="@yield('meta_title', 'LPK Kiseki Indonesia | Pelatihan Bahasa & Kerja di Jepang')">
     <meta name="twitter:description"
         content="@yield('meta_description', 'LPK Kiseki Indonesia - Lembaga Pelatihan Kerja Bahasa Jepang Profesional di Bandung.')">
     <meta name="twitter:image" content="@yield('meta_image', asset('images/Homepage.jpg'))">
@@ -32,9 +36,12 @@
     <link rel="icon" href="{{ asset('images/logo.jpeg') }}" type="image/jpeg">
     <link rel="shortcut icon" href="{{ asset('images/logo.jpeg') }}" type="image/jpeg">
 
+    @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
+        @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @endif
     @php
         $cssPath = public_path('css/style.css');
-        $cssVer = file_exists($cssPath) ? filemtime($cssPath) : '20261207';
+        $cssVer = file_exists($cssPath) ? filemtime($cssPath) : '20261208';
     @endphp
     <link rel="stylesheet" href="{{ asset('css/style.css') }}?v={{ $cssVer }}">
     <!-- AOS Animation CSS -->
@@ -68,7 +75,8 @@
             ],
         ];
     @endphp
-    <script type="application/ld+json">{!! json_encode($orgSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+    <script
+        type="application/ld+json">{!! json_encode($orgSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
     @stack('head_scripts')
 </head>
 
@@ -184,11 +192,11 @@
         <div id="lightbox-content"
             style="max-width: 850px; width: 92%; max-height: 90vh; overflow-y: auto; background: transparent; border-radius: 12px; padding: 0; text-align: center; cursor: default; position: relative;"
             onclick="event.stopPropagation()">
-            
+
             <div id="lightbox-media-wrapper" style="position: relative; display: inline-block; max-width: 100%;">
                 <img id="lightbox-img" src=""
                     style="max-width:100%; max-height:60vh; border-radius:10px; box-shadow:0 5px 25px rgba(0,0,0,0.5); display:none; margin: 0 auto; object-fit: contain;">
-                
+
                 <button type="button" id="lightbox-prev" onclick="lightboxNav(-1)"
                     style="display: none; position: absolute; left: 10px; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.65); color: white; border: none; width: 44px; height: 44px; border-radius: 50%; font-size: 1.3rem; cursor: pointer; align-items: center; justify-content: center; z-index: 10;">
                     &#10094;
@@ -197,7 +205,7 @@
                     style="display: none; position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.65); color: white; border: none; width: 44px; height: 44px; border-radius: 50%; font-size: 1.3rem; cursor: pointer; align-items: center; justify-content: center; z-index: 10;">
                     &#10095;
                 </button>
-                
+
                 <div id="lightbox-counter"
                     style="display: none; position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.7); color: white; padding: 3px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: 600;">
                     1 / 1
@@ -205,7 +213,9 @@
             </div>
 
             <!-- Thumbnails strip when multiple images -->
-            <div id="lightbox-thumbs" style="display: none; gap: 8px; justify-content: center; margin-top: 10px; flex-wrap: wrap; padding: 0 10px;"></div>
+            <div id="lightbox-thumbs"
+                style="display: none; gap: 8px; justify-content: center; margin-top: 10px; flex-wrap: wrap; padding: 0 10px;">
+            </div>
 
             <div id="lightbox-text-wrapper" style="padding: 0 1rem;">
                 <h3 id="lightbox-title"
@@ -314,7 +324,7 @@
                     thumb.style.cursor = 'pointer';
                     thumb.style.border = i === lightboxCurrentIndex ? '2px solid #3b82f6' : '2px solid transparent';
                     thumb.style.opacity = i === lightboxCurrentIndex ? '1' : '0.6';
-                    thumb.onclick = function() {
+                    thumb.onclick = function () {
                         lightboxCurrentIndex = i;
                         updateLightboxDisplay();
                     };
@@ -340,7 +350,7 @@
             }
         }
 
-        document.addEventListener('keydown', function(e) {
+        document.addEventListener('keydown', function (e) {
             const lb = document.getElementById('lightbox');
             if (lb && lb.style.display === 'flex') {
                 if (e.key === 'ArrowLeft') {
@@ -399,24 +409,34 @@
 
         @media (max-width: 768px) {
             .floating-wa {
-                bottom: 25px !important;
-                right: 25px !important;
-                width: 52px !important;
-                height: 52px !important;
+                display: none !important;
             }
-            .floating-wa svg {
-                width: 28px !important;
-                height: 28px !important;
-            }
+
             #scrollToTop {
-                bottom: 88px !important;
-                right: 28px !important;
-                width: 46px !important;
-                height: 46px !important;
-                font-size: 1rem !important;
+                bottom: 84px !important;
+                right: 16px !important;
+                width: 44px !important;
+                height: 44px !important;
+                font-size: 0.95rem !important;
             }
         }
     </style>
+
+    <!-- Android / Mobile Sticky Bottom Action Bar (Tailwind CSS v4) -->
+    <div id="mobileStickyBar" class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-t border-slate-200/90 shadow-[0_-6px_24px_rgba(15,23,42,0.1)] px-3 pt-2.5 pb-[max(0.65rem,env(safe-area-inset-bottom))] transition-transform duration-200">
+        <div class="flex items-center gap-2.5 max-w-md mx-auto">
+            <a href="{{ route('register') }}"
+                class="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#f9a623] to-[#d97706] text-white font-bold text-sm shadow-sm active:scale-[0.98] transition-transform">
+                <i class="fas fa-user-plus text-xs"></i>
+                <span>{{ __('Daftar Sekarang') }}</span>
+            </a>
+            <a href="https://wa.me/6282311677114" target="_blank" rel="noopener noreferrer"
+                class="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] text-white font-bold text-sm shadow-sm active:scale-[0.98] transition-transform">
+                <i class="fab fa-whatsapp text-base"></i>
+                <span>{{ __('Chat WhatsApp') }}</span>
+            </a>
+        </div>
+    </div>
 
     <!-- AOS Animation JS -->
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
@@ -462,7 +482,7 @@
                         navLinks.classList.remove('active');
                     }
                 }
-                
+
                 // Show/Hide Scroll to Top Button
                 if (window.scrollY > 300) {
                     scrollTopBtn.classList.add("show");
@@ -471,13 +491,30 @@
                 }
             });
 
-            scrollTopBtn.addEventListener('click', function(){
-                window.scrollTo({top: 0, behavior: 'smooth'});
+            scrollTopBtn.addEventListener('click', function () {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
             });
+
+            // Sembunyikan Sticky Bottom Bar saat keyboard HP terbuka (sedang mengetik form)
+            const stickyBar = document.getElementById('mobileStickyBar');
+            if (stickyBar) {
+                document.addEventListener('focusin', function (e) {
+                    if (e.target.matches('input, textarea, select')) {
+                        stickyBar.style.transform = 'translateY(120%)';
+                    }
+                });
+                document.addEventListener('focusout', function () {
+                    setTimeout(() => {
+                        if (!document.activeElement || !document.activeElement.matches('input, textarea, select')) {
+                            stickyBar.style.transform = 'translateY(0)';
+                        }
+                    }, 120);
+                });
+            }
 
             // Loading Indicator on Form Submit
             document.querySelectorAll('form').forEach(form => {
-                form.addEventListener('submit', function(e) {
+                form.addEventListener('submit', function (e) {
                     const submitBtn = this.querySelector('button[type="submit"]');
                     if (submitBtn) {
                         if (submitBtn.disabled) {
@@ -494,5 +531,5 @@
         });
     </script>
 </body>
-</html>
 
+</html>

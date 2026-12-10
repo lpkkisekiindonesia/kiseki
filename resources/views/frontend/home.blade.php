@@ -895,11 +895,23 @@
                 }
                 @media (max-width: 768px) {
                     .alumni-grid {
-                        grid-template-columns: 1fr;
-                        gap: 1.5rem;
+                        display: flex;
+                        overflow-x: auto;
+                        scroll-snap-type: x mandatory;
+                        -webkit-overflow-scrolling: touch;
+                        gap: 1rem;
+                        padding: 0.25rem 0.25rem 1rem;
+                        scrollbar-width: none;
+                    }
+                    .alumni-grid::-webkit-scrollbar {
+                        display: none;
+                    }
+                    .alumni-card {
+                        flex: 0 0 85%;
+                        scroll-snap-align: start;
                     }
                     .alumni-photo-wrap {
-                        height: 230px;
+                        height: 225px;
                     }
                     .alumni-card-body {
                         padding: 1.25rem 1.35rem 1.4rem;
@@ -908,11 +920,20 @@
             </style>
 
             <h2 class="section-title" data-aos="fade-up">{{ __('Kisah Sukses Alumni') }}</h2>
-            <p style="text-align: center; color: var(--text-muted); max-width: 640px; margin: -2.2rem auto 2.8rem; font-size: 1rem; line-height: 1.65;" data-aos="fade-up" data-aos-delay="100">
+            <p style="text-align: center; color: var(--text-muted); max-width: 640px; margin: -2.2rem auto 1.5rem; font-size: 1rem; line-height: 1.65;" data-aos="fade-up" data-aos-delay="100">
                 {{ __('Cerita inspiratif para alumni LPK Kiseki Indonesia yang telah berhasil belajar dan bekerja di Jepang.') }}
             </p>
 
-            <div class="alumni-grid">
+            <!-- Petunjuk Swipe Khusus Android / Mobile -->
+            <div class="md:hidden flex justify-center mb-4">
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-semibold text-slate-600 shadow-xs">
+                    <i class="fas fa-hand-pointer text-[#f9a623]"></i>
+                    <span>{{ __('Geser ke samping untuk kisah alumni lain') }}</span>
+                    <i class="fas fa-arrows-alt-h text-slate-400"></i>
+                </span>
+            </div>
+
+            <div class="alumni-grid no-scrollbar">
                 @foreach($testimonials as $index => $t)
                     @php
                         $isJa = app()->getLocale() === 'ja';
