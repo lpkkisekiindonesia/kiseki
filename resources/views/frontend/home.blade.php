@@ -33,6 +33,54 @@
                     'text' => 'Untuk program Sekolah Bahasa, batas usia disesuaikan dengan syarat pendaftaran. Sementara untuk program Tokutei Ginou (SSW), batas usianya maksimal 30 tahun, tergantung permintaan perusahaan di Jepang.',
                 ],
             ],
+            [
+                '@type' => 'Question',
+                'name' => 'Untuk beasiswa Yomiuri, apakah ada batasan usia?',
+                'acceptedAnswer' => [
+                    '@type' => 'Answer',
+                    'text' => 'Batas usia maksimal adalah 29 tahun saat mendaftar pada bulan Agustus setiap tahunnya. Semakin tinggi usia, pengalaman kerja sejak lulus juga akan menjadi bahan pertimbangan; kekosongan aktivitas kerja yang terlalu lama dapat memberikan nilai negatif di mata pewawancara.',
+                ],
+            ],
+            [
+                '@type' => 'Question',
+                'name' => 'Bagaimana cara pengambilan SIM Motor/Mobil di Jepang?',
+                'acceptedAnswer' => [
+                    '@type' => 'Answer',
+                    'text' => 'Peserta seleksi wajib sudah memiliki SIM dari Indonesia dan memperhatikan masa berlakunya (tidak boleh kurang dari 3 bulan sebelum keberangkatan ke Jepang). Disarankan mempelajari modul SIM sejak dari Indonesia (tersedia dalam Bahasa Jepang dan Inggris). Di Jepang akan ada ujian teori (tersedia pilihan Bahasa Jepang dan Inggris) serta ujian praktik mengemudi.',
+                ],
+            ],
+            [
+                '@type' => 'Question',
+                'name' => 'Apabila lulus wawancara Yomiuri Shinbun, apakah nantinya harus mencari apartemen di Jepang sendiri atau harus homestay?',
+                'acceptedAnswer' => [
+                    '@type' => 'Answer',
+                    'text' => 'Tentu saja tidak. Setiap perusahaan koran pemberi beasiswa akan mengatur tempat tinggal penerima beasiswa. Setelah 1 tahun kuliah dan sudah memahami kehidupan di Jepang, Anda boleh mencari apartemen sendiri sesuai kemampuan finansial. Tidak ada program homestay karena seluruh peserta tinggal di apartemen umum selama 2 tahun di Jepang.',
+                ],
+            ],
+            [
+                '@type' => 'Question',
+                'name' => 'Apakah LPK mencarikan apartemen di Jepang?',
+                'acceptedAnswer' => [
+                    '@type' => 'Answer',
+                    'text' => 'Tugas LPK adalah mendidik Bahasa Jepang, mempersiapkan kandidat menghadapi interview kerja maupun kuliah, serta menyalurkan ke jaringan job yang tersedia. Sementara pihak Jepang seperti Toroku Shien Kikan (TSK), Kumiai, atau Haken Kaisha yang melayani pekerja asing setibanya di Jepang: menjemput di bandara, konsultasi apartemen, pengurusan KTP Jepang, pembukaan rekening bank, hingga mengantar ke perusahaan/sekolah dan apartemen baru.',
+                ],
+            ],
+            [
+                '@type' => 'Question',
+                'name' => 'Apakah sulit mendapatkan makanan halal di Jepang?',
+                'acceptedAnswer' => [
+                    '@type' => 'Answer',
+                    'text' => 'Justru sangat mudah mendapatkan daging dan bahan makanan berlabel halal. Di berbagai kota tersedia toko seperti Asian Halal Mart, Gyoumu Super (terutama dekat kampus negeri), dan Don Quijote yang menjual beragam makanan dari berbagai negara. Jika tinggal jauh dari kota besar, produk halal juga bisa dibeli dengan mudah melalui aplikasi belanja online.',
+                ],
+            ],
+            [
+                '@type' => 'Question',
+                'name' => 'Apakah lulusan Hubungan Internasional di Indonesia bisa bekerja di Jepang?',
+                'acceptedAnswer' => [
+                    '@type' => 'Answer',
+                    'text' => 'Siapa pun bisa bekerja di Jepang asalkan memiliki kemampuan Bahasa Jepang sesuai syarat. Lulusan S1 Teknik wajib memiliki sertifikat JLPT/NAT-Test level N3, sedangkan lulusan S1 non-teknik wajib level N2 karena bekerja di bidang layanan. Peluang kerja lulusan Hubungan Internasional sangat luas, mulai dari perhotelan, staf lounge bandara di Jepang, staf marketing, pariwisata (tourism), dan lainnya.',
+                ],
+            ],
         ],
     ];
 @endphp
@@ -1076,43 +1124,207 @@
     @endif
 
     <!-- FAQ Section -->
-    <section style="background-color: var(--light-bg); padding: 4rem 5%;">
+    <section style="background-color: var(--light-bg); padding: 4.5rem 5%;">
+        <style>
+            .faq-wrap {
+                max-width: 860px;
+                margin: 0 auto;
+            }
+            .faq-category-title {
+                font-family: 'Inter', sans-serif;
+                font-size: 0.92rem;
+                font-weight: 800;
+                letter-spacing: 0.6px;
+                text-transform: uppercase;
+                color: #2a3d3c;
+                margin: 2rem 0 0.85rem;
+                display: flex;
+                align-items: center;
+                gap: 0.6rem;
+            }
+            .faq-category-title:first-child {
+                margin-top: 0;
+            }
+            .faq-item {
+                background: #ffffff;
+                border-radius: 14px;
+                margin-bottom: 0.85rem;
+                border: 1px solid #e2e8f0;
+                box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+                overflow: hidden;
+                transition: border-color 0.25s ease, box-shadow 0.25s ease;
+            }
+            .faq-item:hover {
+                border-color: rgba(249, 166, 35, 0.5);
+                box-shadow: 0 8px 22px rgba(15, 23, 42, 0.07);
+            }
+            .faq-item details {
+                padding: 1.25rem 1.4rem;
+            }
+            .faq-item summary {
+                font-weight: 700;
+                color: var(--dark-bg);
+                font-size: 1.02rem;
+                line-height: 1.45;
+                cursor: pointer;
+                list-style: none;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 1rem;
+                outline: none;
+            }
+            .faq-item summary::-webkit-details-marker {
+                display: none;
+            }
+            .faq-chevron {
+                width: 28px;
+                height: 28px;
+                border-radius: 50%;
+                background: #f8fafc;
+                color: #2a3d3c;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 0.8rem;
+                flex-shrink: 0;
+                transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+            }
+            .faq-item details[open] .faq-chevron {
+                transform: rotate(180deg);
+                background: #f9a623;
+                color: #ffffff;
+            }
+            .faq-answer {
+                margin-top: 0.9rem;
+                padding-top: 0.85rem;
+                border-top: 1px dashed #e2e8f0;
+                color: #475569;
+                font-size: 0.95rem;
+                line-height: 1.75;
+                white-space: pre-line;
+            }
+            @media (max-width: 768px) {
+                .faq-item details {
+                    padding: 1.05rem 1.15rem;
+                }
+                .faq-item summary {
+                    font-size: 0.96rem;
+                }
+                .faq-answer {
+                    font-size: 0.91rem;
+                }
+            }
+        </style>
+
         <h2 class="section-title" data-aos="fade-up">{{ __('Pertanyaan yang Sering Diajukan (FAQ)') }}</h2>
-        <div style="max-width: 800px; margin: 0 auto;" data-aos="fade-up" data-aos-delay="100">
-            
-            <!-- FAQ 1 -->
-            <div style="background: var(--white); border-radius: 8px; margin-bottom: 1rem; box-shadow: 0 2px 10px rgba(0,0,0,0.05); overflow: hidden;">
-                <details style="padding: 1.5rem; cursor: pointer;">
-                    <summary style="font-weight: 600; color: var(--dark-bg); font-size: 1.1rem; list-style-position: outside; outline: none;">
-                        {{ __('Berapa lama masa pelatihan sebelum berangkat ke Jepang?') }}
+        <div class="faq-wrap" data-aos="fade-up" data-aos-delay="100">
+
+            <!-- Kategori 1: Informasi Umum Pelatihan -->
+            <div class="faq-category-title">
+                <i class="fas fa-graduation-cap" style="color: #f9a623;"></i>
+                <span>{{ __('Informasi Umum Pelatihan LPK') }}</span>
+            </div>
+
+            <div class="faq-item">
+                <details>
+                    <summary>
+                        <span>{{ __('Berapa lama masa pelatihan sebelum berangkat ke Jepang?') }}</span>
+                        <span class="faq-chevron"><i class="fas fa-chevron-down"></i></span>
                     </summary>
-                    <p style="margin-top: 1rem; color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">
-                        {{ __('Lama pelatihan minimal 10 bulan hingga 1 tahun sesuai dengan tujuan kerja ke Jepang. Kami fokus pada kelulusan ujian JLPT/JFT dan kesiapan interview.') }}
-                    </p>
+                    <div class="faq-answer">{{ __('Lama pelatihan minimal 10 bulan hingga 1 tahun sesuai dengan tujuan kerja ke Jepang. Kami fokus pada kelulusan ujian JLPT/JFT dan kesiapan interview.') }}</div>
                 </details>
             </div>
 
-            <!-- FAQ 2 -->
-            <div style="background: var(--white); border-radius: 8px; margin-bottom: 1rem; box-shadow: 0 2px 10px rgba(0,0,0,0.05); overflow: hidden;">
-                <details style="padding: 1.5rem; cursor: pointer;">
-                    <summary style="font-weight: 600; color: var(--dark-bg); font-size: 1.1rem; list-style-position: outside; outline: none;">
-                        {{ __('Apakah disediakan asrama selama pelatihan?') }}
+            <div class="faq-item">
+                <details>
+                    <summary>
+                        <span>{{ __('Apakah disediakan asrama selama pelatihan?') }}</span>
+                        <span class="faq-chevron"><i class="fas fa-chevron-down"></i></span>
                     </summary>
-                    <p style="margin-top: 1rem; color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">
-                        {{ __('Ya, kami menyediakan fasilitas asrama yang nyaman dan lengkap bagi siswa yang berasal dari luar kota untuk mendukung proses belajar yang lebih intensif.') }}
-                    </p>
+                    <div class="faq-answer">{{ __('Ya, kami menyediakan fasilitas asrama yang nyaman dan lengkap bagi siswa yang berasal dari luar kota untuk mendukung proses belajar yang lebih intensif.') }}</div>
                 </details>
             </div>
 
-            <!-- FAQ 3 -->
-            <div style="background: var(--white); border-radius: 8px; margin-bottom: 1rem; box-shadow: 0 2px 10px rgba(0,0,0,0.05); overflow: hidden;">
-                <details style="padding: 1.5rem; cursor: pointer;">
-                    <summary style="font-weight: 600; color: var(--dark-bg); font-size: 1.1rem; list-style-position: outside; outline: none;">
-                        {{ __('Apakah ada batas usia untuk mendaftar?') }}
+            <div class="faq-item">
+                <details>
+                    <summary>
+                        <span>{{ __('Apakah ada batas usia untuk mendaftar?') }}</span>
+                        <span class="faq-chevron"><i class="fas fa-chevron-down"></i></span>
                     </summary>
-                    <p style="margin-top: 1rem; color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">
-                        {{ __('Untuk program Sekolah Bahasa, batas usia disesuaikan dengan syarat pendaftaran. Sementara untuk program Tokutei Ginou (SSW), batas usianya maksimal 30 tahun, tergantung permintaan perusahaan di Jepang.') }}
-                    </p>
+                    <div class="faq-answer">{{ __('Untuk program Sekolah Bahasa, batas usia disesuaikan dengan syarat pendaftaran. Sementara untuk program Tokutei Ginou (SSW), batas usianya maksimal 30 tahun, tergantung permintaan perusahaan di Jepang.') }}</div>
+                </details>
+            </div>
+
+            <!-- Kategori 2: Beasiswa Yomiuri Shinbun -->
+            <div class="faq-category-title">
+                <i class="fas fa-newspaper" style="color: #16a34a;"></i>
+                <span>{{ __('Beasiswa Yomiuri Shinbun') }}</span>
+            </div>
+
+            <div class="faq-item">
+                <details>
+                    <summary>
+                        <span>{{ __('Untuk beasiswa Yomiuri, apakah ada batasan usia?') }}</span>
+                        <span class="faq-chevron"><i class="fas fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="faq-answer">{{ __('Batas usia maksimal adalah 29 tahun saat mendaftar pada bulan Agustus setiap tahun. Semakin tinggi usia, pengalaman kerja sejak lulus juga akan dilihat. Jika terlalu lama menganggur tanpa aktivitas produktif, hal tersebut dapat memberikan nilai negatif di mata pewawancara.') }}</div>
+                </details>
+            </div>
+
+            <div class="faq-item">
+                <details>
+                    <summary>
+                        <span>{{ __('Bagaimana cara pengambilan SIM Motor/Mobil di Jepang?') }}</span>
+                        <span class="faq-chevron"><i class="fas fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="faq-answer">{{ __("Untuk mengikuti seleksi, peserta wajib sudah memiliki SIM dari Indonesia terlebih dahulu dan masa berlakunya harus diperhatikan — apabila masa berlaku SIM tinggal 3 bulan lagi sebelum berangkat ke Jepang, maka tidak diperbolehkan.\n\nSemua yang akan mengambil SIM motor/mobil di Jepang sebaiknya mempelajari modulnya sejak dari tanah air (tersedia dalam Bahasa Jepang dan English). Ujian teori SIM di Jepang juga dapat diambil menggunakan Bahasa Jepang maupun English, dan selain ujian tertulis juga terdapat ujian praktik mengemudi.") }}</div>
+                </details>
+            </div>
+
+            <div class="faq-item">
+                <details>
+                    <summary>
+                        <span>{{ __('Apabila lulus wawancara Yomiuri Shinbun, apakah nantinya harus mencari apartemen di Jepang sendiri atau harus homestay?') }}</span>
+                        <span class="faq-chevron"><i class="fas fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="faq-answer">{{ __("Tentu saja tidak. Setiap perusahaan koran yang memberikan beasiswa ini akan mengatur di mana para calon penerima beasiswa tinggal, sehingga tidak perlu khawatir atau mencari sendiri.\n\nNamun, apabila kelak setelah 1 tahun berkuliah Anda sudah paham tentang kehidupan di Jepang, Anda boleh mencari apartemen sendiri sesuai kemampuan finansial. Tidak ada program homestay karena Anda akan tinggal selama 2 tahun di Jepang, sehingga semuanya tinggal di apartemen umum.") }}</div>
+                </details>
+            </div>
+
+            <!-- Kategori 3: Pertanyaan Umum Bekerja & Tinggal di Jepang -->
+            <div class="faq-category-title">
+                <i class="fas fa-briefcase" style="color: #2563eb;"></i>
+                <span>{{ __('Pertanyaan Umum Bekerja & Tinggal di Jepang') }}</span>
+            </div>
+
+            <div class="faq-item">
+                <details>
+                    <summary>
+                        <span>{{ __('Apakah LPK mencarikan apartemen di Jepang?') }}</span>
+                        <span class="faq-chevron"><i class="fas fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="faq-answer">{{ __("Tugas LPK ialah mendidik Bahasa Jepang bagi calon pekerja atau mahasiswa ke Jepang, mempersiapkan kandidat menghadapi interview kerja maupun kuliah, serta memiliki jaringan untuk mendapatkan job dan memperkenalkannya kepada siswa.\n\nSebaliknya, pihak Jepang — dalam hal ini agensi perekrutan Jepang seperti Toroku Shien Kikan (TSK), Kumiai, atau Haken Kaisha — yang bertugas melayani pekerja asing setibanya di Jepang. Layanan tersebut meliputi penjemputan di bandara, konsultasi apartemen, pendampingan pengurusan KTP Jepang, pembukaan rekening bank di Jepang, hingga mengantar ke perusahaan/sekolah dan ke apartemen baru.") }}</div>
+                </details>
+            </div>
+
+            <div class="faq-item">
+                <details>
+                    <summary>
+                        <span>{{ __('Apakah sulit mendapatkan makanan halal di Jepang?') }}</span>
+                        <span class="faq-chevron"><i class="fas fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="faq-answer">{{ __("Sebenarnya saat sudah tinggal di Jepang, justru sangat mudah mendapatkan daging halal maupun bahan makanan berlabel halal. Di berbagai kota di Jepang tersedia toko seperti Asian Halal Mart dan Gyoumu Super (carilah yang berdekatan dengan kampus negeri karena biasanya banyak mahasiswa atau keluarga asing tinggal di sekitarnya, sehingga tersedia produk olahan daging sapi, ayam, dan camilan berlabel halal), atau bisa mengunjungi Don Quijote (dibaca \"Dongki Hote\") yang menjual berbagai makanan dari beragam negara.\n\nApabila tempat tinggal Anda tidak dekat dengan kota-kota besar, produk halal juga tetap mudah dibeli melalui aplikasi belanja online.") }}</div>
+                </details>
+            </div>
+
+            <div class="faq-item">
+                <details>
+                    <summary>
+                        <span>{{ __('Apakah lulusan Hubungan Internasional di Indonesia bisa bekerja di Jepang?') }}</span>
+                        <span class="faq-chevron"><i class="fas fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="faq-answer">{{ __("Siapa pun bisa bekerja di Jepang asalkan memiliki kemampuan Bahasa Jepang sesuai syarat. Misalnya, lulusan S1 Teknik wajib memiliki sertifikat JLPT/NAT-Test setara level N3 (level bisnis), sedangkan lulusan S1 non-teknik wajib memiliki level N2 karena bekerja di bidang servis/layanan yang membutuhkan kemampuan Bahasa Jepang tinggi.\n\nPeluang kerja bagi lulusan Hubungan Internasional sangat banyak, antara lain di bidang perhotelan, staf lounge bandara di Jepang, staf marketing, pariwisata (tourism), dan masih banyak lagi.") }}</div>
                 </details>
             </div>
 
