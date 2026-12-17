@@ -32,7 +32,7 @@ class AdminNotificationService
     {
         try {
             $waPhone = self::formatWhatsAppNumber($registration->phone);
-            $waMessage = "Halo {$registration->name}, terima kasih telah mendaftar program {$registration->program} di LPK Kiseki Indonesia. Kami dari Tim Admin LPK Kiseki ingin mengonfirmasi pendaftaran Anda dan menginformasikan tahapan selanjutnya.";
+            $waMessage = "Halo {$registration->name}, terima kasih telah mendaftar program {$registration->program} di LPK Kiseki Indonesia. Kami dari Tim Admin LPK Kiseki Indonesia, ingin mengonfirmasi pendaftaran Anda dan menginformasikan tahapan selanjutnya.";
             $waUrl = "https://wa.me/{$waPhone}?text=" . urlencode($waMessage);
             $timestamp = now()->format('d M Y H:i');
 
