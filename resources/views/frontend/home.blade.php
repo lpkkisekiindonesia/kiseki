@@ -811,8 +811,8 @@
                 }
                 .alumni-period-pill {
                     position: absolute;
-                    top: 14px;
-                    left: 14px;
+                    bottom: 12px;
+                    right: 12px;
                     background: rgba(29, 43, 42, 0.88);
                     color: #ffffff;
                     padding: 0.32rem 0.85rem;
