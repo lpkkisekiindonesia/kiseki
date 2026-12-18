@@ -37,7 +37,20 @@
 
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem;">
             @php
-                $mediaItems = is_array($gallery->images) && count($gallery->images) > 0 ? $gallery->images : ($gallery->image_path ? [$gallery->image_path] : []);
+                $mediaItems = is_array($gallery->images) && count($gallery->images) > 0
+                    ? array_values($gallery->images)
+                    : ($gallery->image_path ? [$gallery->image_path] : []);
+
+                // Jika item pertama menunjuk ke file lama yang sudah diganti/terhapus, gunakan image_path terbaru
+                if (
+                    count($mediaItems) > 0 &&
+                    $gallery->image_path &&
+                    $mediaItems[0] !== $gallery->image_path &&
+                    !\Illuminate\Support\Facades\Storage::disk('public')->exists($mediaItems[0]) &&
+                    \Illuminate\Support\Facades\Storage::disk('public')->exists($gallery->image_path)
+                ) {
+                    $mediaItems[0] = $gallery->image_path;
+                }
             @endphp
             
             @foreach($mediaItems as $media)

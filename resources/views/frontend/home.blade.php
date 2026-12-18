@@ -1101,14 +1101,11 @@
             <h2 class="section-title" data-aos="fade-up">{{ __('Galeri Event Terbaru') }}</h2>
             <div class="grid">
                 @foreach($galleries as $index => $gallery)
-                    <div class="card @if($gallery->created_at && $gallery->created_at->diffInDays(now()) <= 7) new-item-glow @endif" data-aos="fade-up" data-aos-delay="{{ $index * 100 }}">
+                    <div class="card" data-aos="fade-up" data-aos-delay="{{ $index * 100 }}">
                         <img src="{{ asset('storage/' . $gallery->image_path) }}" loading="lazy" alt="{{ app()->getLocale() == 'ja' && $gallery->title_ja ? $gallery->title_ja : $gallery->title }}" class="card-img" style="cursor: pointer;" onclick="openLightbox(this.src)">
                         <div class="card-body">
                             <h3 class="card-title">
                                 {{ (app()->getLocale() == 'ja' && $gallery->title_ja ? $gallery->title_ja : $gallery->title) ?? __('Dokumentasi Event') }}
-                                @if($gallery->created_at && $gallery->created_at->diffInDays(now()) <= 7)
-                                    <span class="new-badge-public">BARU</span>
-                                @endif
                             </h3>
                             @if($gallery->date)
                                 <span class="card-date">{{ date('d M Y', strtotime($gallery->date)) }}</span>

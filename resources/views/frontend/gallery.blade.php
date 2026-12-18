@@ -13,7 +13,7 @@
     @if(count($galleries) > 0)
     <div class="grid-gallery">
         @foreach($galleries as $index => $gallery)
-        <div class="card @if($gallery->created_at && $gallery->created_at->diffInDays(now()) <= 7) new-item-glow @endif" data-aos="fade-up" data-aos-delay="{{ $index * 100 }}">
+        <div class="card" data-aos="fade-up" data-aos-delay="{{ $index * 100 }}">
             <a href="{{ route('gallery.show', $gallery->id) }}" style="display: block; position: relative; overflow: hidden; border-radius: 12px 12px 0 0;">
                 @php
                     $extension = strtolower(pathinfo($gallery->image_path, PATHINFO_EXTENSION));
@@ -34,9 +34,6 @@
             <div class="card-body">
                 <h3 class="card-title" style="margin-bottom: 0.5rem; font-size: 1.3rem;">
                     {{ (app()->getLocale() == 'ja' && $gallery->title_ja ? $gallery->title_ja : $gallery->title) ?? __('Kegiatan LPK') }}
-                    @if($gallery->created_at && $gallery->created_at->diffInDays(now()) <= 7)
-                        <span class="new-badge-public">BARU</span>
-                    @endif
                 </h3>
                 <div style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
                     <i class="far fa-calendar-alt"></i>

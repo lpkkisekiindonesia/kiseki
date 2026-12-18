@@ -115,10 +115,8 @@ class GalleryController extends Controller
         ];
 
         if ($request->hasFile('image')) {
-            // Delete old image
-            if ($gallery->image_path) {
-                Storage::disk('public')->delete($gallery->image_path);
-            }
+            $oldCover = $gallery->image_path;
+
             $file = $request->file('image');
             $filename = 'galleries/' . time() . '_' . $file->hashName();
             $manager = new \Intervention\Image\ImageManager(new \Intervention\Image\Drivers\Gd\Driver());
@@ -126,6 +124,20 @@ class GalleryController extends Controller
             $image->scale(width: 1000);
             Storage::disk('public')->put($filename, (string) $image->toJpeg(80));
             $data['image_path'] = $filename;
+
+            // Sinkronkan gambar pertama di array $gallery->images agar tidak menunjuk ke file lama yang sudah dihapus
+            $images = is_array($gallery->images) ? $gallery->images : [];
+            if (count($images) > 0) {
+                $images[0] = $filename;
+            } else {
+                $images = [$filename];
+            }
+            $data['images'] = $images;
+
+            // Hapus file lama hanya jika sudah tidak dipakai di array images
+            if ($oldCover && !in_array($oldCover, $images, true)) {
+                Storage::disk('public')->delete($oldCover);
+            }
         }
 
         $gallery->update($data);
